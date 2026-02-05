@@ -1,0 +1,4443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL AREPERO | Auténticas Arepas Venezolanas 24/7 | Punta Cana</title>
+    <meta name="description" content="¡Las mejores arepas venezolanas en Punta Cana! Abierto 24/7. Entrega en Uvero Alto. Construye tu arepa personalizada.">
+    <meta name="keywords" content="arepas venezolanas, punta cana, comida 24/7, arepas auténticas, delivery uvero alto, comida venezolana">
+    <meta name="author" content="EL AREPERO">
+    
+    <!-- Preconexiones para mejor performance -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+    /* ===== VARIABLES Y RESET ===== */
+    :root {
+        /* Colores principales - Mejor contraste */
+        --color-primary: #2A5C3D;      /* Verde más oscuro para mejor legibilidad */
+        --color-secondary: #C53A20;    /* Rojo más vibrante */
+        --color-accent: #FFD166;       /* Dorado más brillante */
+        --color-accent-dark: #E6B450;  /* Dorado oscuro para contraste */
+        --color-light: #FFFBF5;        /* Fondo crema claro */
+        --color-light-alt: #F8F2E7;    /* Fondo alternativo */
+        --color-dark: #3C2F28;         /* Marrón oscuro para texto */
+        --color-medium: #8B7355;       /* Marrón medio */
+        
+        /* Colores para llamadas a acción */
+        --color-cta: #FF6B35;          /* Naranja vibrante para CTA */
+        --color-success: #28A745;      /* Verde éxito */
+        --color-warning: #FFC107;      /* Amarillo alerta */
+        
+        /* Sombras y gradientes */
+        --shadow-light: rgba(60, 47, 40, 0.1);
+        --shadow-medium: rgba(60, 47, 40, 0.2);
+        --shadow-heavy: rgba(60, 47, 40, 0.3);
+        --gradient-primary: linear-gradient(135deg, var(--color-primary), #1E472E);
+        --gradient-secondary: linear-gradient(135deg, var(--color-secondary), #A52D17);
+        --gradient-accent: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+        --gradient-cta: linear-gradient(135deg, var(--color-cta), #FF8C42);
+        
+        /* Transiciones */
+        --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-medium: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-slow: 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        
+        /* Bordes */
+        --border-radius-sm: 12px;
+        --border-radius-md: 20px;
+        --border-radius-lg: 30px;
+        --border-radius-xl: 50px;
+        
+        /* Espaciado */
+        --spacing-xs: 8px;
+        --spacing-sm: 16px;
+        --spacing-md: 24px;
+        --spacing-lg: 32px;
+        --spacing-xl: 48px;
+        --spacing-xxl: 64px;
+    }
+
+    /* ===== RESET Y BASE ===== */
+    *, *::before, *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        color: var(--color-dark);
+        background-color: var(--color-light);
+        line-height: 1.7;
+        overflow-x: hidden;
+        position: relative;
+        font-size: 16px;
+    }
+
+    /* Mejorar contraste de texto */
+    h1, h2, h3, h4, h5, h6 {
+        color: var(--color-dark);
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: var(--spacing-md);
+    }
+
+    p {
+        margin-bottom: var(--spacing-md);
+        color: var(--color-dark);
+    }
+
+    a {
+        color: var(--color-secondary);
+        text-decoration: none;
+        transition: color var(--transition-fast);
+    }
+
+    a:hover {
+        color: var(--color-primary);
+    }
+
+    /* ===== LAYOUT UTILITIES ===== */
+    .container {
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 clamp(20px, 5vw, 40px);
+    }
+
+    .section {
+        padding: clamp(80px, 10vw, 120px) 0;
+        position: relative;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: clamp(40px, 6vw, 60px);
+    }
+
+    .section-title h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        color: var(--color-primary);
+        display: inline-block;
+        position: relative;
+        padding-bottom: 20px;
+        margin-bottom: 0;
+    }
+
+    .section-title h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background: var(--gradient-accent);
+        border-radius: 2px;
+    }
+
+    .section-subtitle {
+        font-size: 1.2rem;
+        color: var(--color-medium);
+        max-width: 600px;
+        margin: 20px auto 0;
+        font-weight: 400;
+    }
+
+    /* ===== BOTONES MEJORADOS ===== */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 18px 40px;
+        border-radius: var(--border-radius-xl);
+        font-weight: 700;
+        text-decoration: none;
+        transition: all var(--transition-medium);
+        cursor: pointer;
+        border: none;
+        font-size: 1.1rem;
+        letter-spacing: 0.5px;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        font-family: 'Poppins', sans-serif;
+        text-transform: uppercase;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        min-width: max-content;
+        transform: translateY(0);
+    }
+
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        transition: left 0.7s;
+        z-index: -1;
+    }
+
+    .btn:hover::before {
+        left: 100%;
+    }
+
+    .btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn:active {
+        transform: translateY(-2px);
+    }
+
+    /* Estilos específicos de botones */
+    .btn-primary {
+        background: var(--gradient-primary);
+        color: white;
+        border: 2px solid var(--color-primary);
+    }
+
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #1E472E, var(--color-primary));
+        box-shadow: 0 15px 40px rgba(42, 92, 61, 0.4);
+    }
+
+    .btn-secondary {
+        background: var(--gradient-secondary);
+        color: white;
+        border: 2px solid var(--color-secondary);
+    }
+
+    .btn-secondary:hover {
+        background: linear-gradient(135deg, #A52D17, var(--color-secondary));
+        box-shadow: 0 15px 40px rgba(197, 58, 32, 0.4);
+    }
+
+    .btn-whatsapp {
+        background: linear-gradient(135deg, #25D366, #1DA851);
+        color: white;
+        border: 2px solid #25D366;
+    }
+
+    .btn-whatsapp:hover {
+        background: linear-gradient(135deg, #1DA851, #25D366);
+        box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
+    }
+
+    .btn-accent {
+        background: var(--gradient-accent);
+        color: var(--color-dark);
+        border: 2px solid var(--color-accent);
+    }
+
+    .btn-accent:hover {
+        background: linear-gradient(135deg, var(--color-accent-dark), var(--color-accent));
+        box-shadow: 0 15px 40px rgba(255, 209, 102, 0.4);
+    }
+
+    .btn-cta {
+        background: var(--gradient-cta);
+        color: white;
+        border: 2px solid var(--color-cta);
+        font-size: 1.2rem;
+        padding: 20px 45px;
+    }
+
+    .btn-cta:hover {
+        background: linear-gradient(135deg, #FF8C42, var(--color-cta));
+        box-shadow: 0 20px 50px rgba(255, 107, 53, 0.5);
+        transform: translateY(-8px) scale(1.05);
+    }
+
+    .btn-outline {
+        background: transparent;
+        border: 2px solid var(--color-primary);
+        color: var(--color-primary);
+    }
+
+    .btn-outline:hover {
+        background: var(--gradient-primary);
+        color: white;
+        border-color: var(--color-primary);
+    }
+
+    /* ===== HEADER MEJORADO ===== */
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        padding: 20px 0;
+        transition: all var(--transition-medium);
+        background-color: rgba(255, 251, 245, 0.98);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        box-shadow: 0 5px 30px var(--shadow-light);
+        border-bottom: 1px solid rgba(60, 47, 40, 0.1);
+    }
+
+    header.scrolled {
+        padding: 15px 0;
+        box-shadow: 0 10px 40px var(--shadow-medium);
+    }
+
+    .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .logo {
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        transition: transform var(--transition-fast);
+    }
+
+    .logo:hover {
+        transform: translateY(-3px);
+    }
+
+    .logo-img {
+        height: 70px;
+        width: auto;
+        aspect-ratio: 1;
+        object-fit: contain;
+        border-radius: 50%;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        border: 3px solid var(--color-accent);
+        padding: 3px;
+        background: white;
+    }
+
+    .logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+    }
+
+    .logo-main {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 900;
+        color: var(--color-primary);
+        letter-spacing: -0.5px;
+    }
+
+    .logo-sub {
+        font-size: 0.9rem;
+        font-family: 'Montserrat', sans-serif;
+        letter-spacing: 2px;
+        color: var(--color-secondary);
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-top: 2px;
+    }
+
+    /* ===== NAVEGACIÓN MEJORADA ===== */
+    .nav-links {
+        display: none;
+    }
+
+    @media (min-width: 992px) {
+        .nav-links {
+            display: block;
+        }
+        
+        .nav-links ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all var(--transition-fast);
+            position: relative;
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-links a i {
+            font-size: 1.1rem;
+            color: var(--color-secondary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-accent);
+            transition: width var(--transition-fast);
+            border-radius: 3px;
+        }
+        
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a.active {
+            color: var(--color-primary);
+        }
+        
+        .nav-links a.active::after {
+            width: 100%;
+        }
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+        background: var(--gradient-accent);
+        border: none;
+        color: var(--color-dark);
+        cursor: pointer;
+        border-radius: 50%;
+        transition: all var(--transition-fast);
+        box-shadow: 0 5px 20px rgba(255, 209, 102, 0.3);
+        z-index: 1002;
+    }
+
+    .menu-toggle:hover {
+        transform: rotate(90deg) scale(1.1);
+        box-shadow: 0 8px 25px rgba(255, 209, 102, 0.4);
+    }
+
+    /* ===== HERO SECTION MEJORADA ===== */
+    .hero {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        padding-top: 100px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(rgba(42, 92, 61, 0.248), rgba(42, 92, 61, 0.193)),
+                    url('/img/arreglo-plano-aguacate-arepas_23-2148716373.webp') center/cover;
+        background-attachment: fixed;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 30% 50%, rgba(255, 209, 102, 0.1) 0%, transparent 50%);
+    }
+
+    .hero-content {
+        max-width: 600px;
+        padding: clamp(40px, 6vw, 60px);
+        background: linear-gradient(135deg, rgba(255, 251, 245, 0.019), rgba(248, 242, 231, 0.127));
+        border-radius: var(--border-radius-lg);
+        box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        margin: 0;
+        animation: slideUp 1s ease-out;
+        border: 2px solid rgba(255, 209, 102, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-content::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(45deg, transparent 30%, rgba(255, 209, 102, 0.1) 50%, transparent 70%);
+        animation: shine 3s infinite linear;
+        z-index: 0;
+    }
+
+    @keyframes slideUp {
+        from { 
+            opacity: 0; 
+            transform: translateY(50px); 
+        }
+        to { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+    }
+
+    @keyframes shine {
+        from { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+        to { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    .hero-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(3rem, 8vw, 4.5rem);
+        color: var(--color-primary);
+        margin-bottom: 15px;
+        line-height: 1.1;
+        position: relative;
+        z-index: 1;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-subtitle {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        color: var(--color-secondary);
+        margin-bottom: 25px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-text {
+        font-size: clamp(1.1rem, 2vw, 1.3rem);
+        margin-bottom: 40px;
+        color: var(--color-dark);
+        line-height: 1.8;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 30px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--gradient-accent);
+        color: var(--color-dark);
+        padding: 12px 25px;
+        border-radius: var(--border-radius-xl);
+        font-weight: 700;
+        font-size: 1rem;
+        box-shadow: 0 8px 25px rgba(255, 209, 102, 0.3);
+        animation: pulse 2s infinite;
+        position: relative;
+        z-index: 1;
+        border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+
+    /* ===== BANNERS MEJORADOS ===== */
+    .banner {
+        padding: 40px 0;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .price-banner {
+        background: var(--gradient-secondary);
+        color: white;
+    }
+
+    .banner-24h {
+        background: var(--gradient-primary);
+        color: white;
+    }
+
+    .promo-banner {
+        background: var(--gradient-accent);
+        color: var(--color-dark);
+    }
+
+    .banner::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        z-index: 0;
+    }
+
+    .banner-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .banner-icon {
+        font-size: 3.5rem;
+        margin-bottom: 10px;
+        animation: bounce 2s infinite;
+    }
+
+    .price-banner .banner-icon {
+        color: var(--color-accent);
+        animation: spin 3s linear infinite;
+    }
+
+    .banner-24h .banner-icon {
+        color: var(--color-accent);
+    }
+
+    .promo-banner .banner-icon {
+        color: var(--color-secondary);
+        animation: shake 2s infinite;
+    }
+
+    .banner-text {
+        font-size: clamp(1.5rem, 4vw, 2.5rem);
+        font-weight: 800;
+        line-height: 1.3;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .banner-highlight {
+        color: var(--color-accent);
+        text-shadow: 0 0 20px rgba(255, 209, 102, 0.5);
+        animation: glow 2s infinite;
+    }
+
+    .promo-banner .banner-highlight {
+        color: var(--color-secondary);
+        text-shadow: 0 0 20px rgba(197, 58, 32, 0.3);
+    }
+
+    .banner-subtext {
+        font-size: clamp(1.1rem, 2vw, 1.4rem);
+        font-weight: 500;
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.6;
+        opacity: 0.95;
+    }
+
+    .price-comparison {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    .price-option {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 25px 30px;
+        border-radius: var(--border-radius-md);
+        border: 2px solid rgba(255, 209, 102, 0.5);
+        transition: all var(--transition-fast);
+        min-width: 250px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .promo-banner .price-option {
+        background: rgba(255, 255, 255, 0.25);
+        border-color: rgba(197, 58, 32, 0.5);
+    }
+
+    .price-option:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: translateY(-8px) scale(1.05);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .price-option-title {
+        font-weight: 800;
+        color: var(--color-accent);
+        margin-bottom: 10px;
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .promo-banner .price-option-title {
+        color: var(--color-secondary);
+    }
+
+    .price-option-desc {
+        font-size: 1.2rem;
+        font-weight: 700;
+    }
+
+    /* Animaciones */
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0) rotate(0); }
+        25% { transform: translateX(-8px) rotate(-5deg); }
+        75% { transform: translateX(8px) rotate(5deg); }
+    }
+
+    @keyframes glow {
+        0%, 100% { 
+            text-shadow: 0 0 10px var(--color-accent), 0 0 20px rgba(255, 209, 102, 0.3); 
+        }
+        50% { 
+            text-shadow: 0 0 20px var(--color-accent), 0 0 40px rgba(255, 209, 102, 0.5); 
+        }
+    }
+
+    /* ===== ABOUT SECTION MEJORADA ===== */
+    .about {
+        background-color: var(--color-light);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .about::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('img/about-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        opacity: 0.05;
+        z-index: 0;
+    }
+
+    .about-content {
+        display: flex;
+        flex-direction: column;
+        gap: 60px;
+        position: relative;
+        z-index: 1;
+    }
+
+    @media (min-width: 992px) {
+        .about-content {
+            flex-direction: row;
+            align-items: center;
+        }
+    }
+
+    .about-text {
+        flex: 1;
+    }
+
+    .about-text h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        color: var(--color-primary);
+        margin-bottom: 30px;
+        position: relative;
+        padding-bottom: 20px;
+    }
+
+    .about-text h3::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 80px;
+        height: 4px;
+        background: var(--gradient-accent);
+        border-radius: 2px;
+    }
+
+    .about-text p {
+        font-size: clamp(1.1rem, 2vw, 1.25rem);
+        margin-bottom: 25px;
+        color: var(--color-dark);
+        line-height: 1.8;
+        background: rgba(248, 242, 231, 0.5);
+        padding: 25px;
+        border-radius: var(--border-radius-md);
+        border-left: 5px solid var(--color-accent);
+        box-shadow: 0 10px 30px var(--shadow-light);
+        transition: transform var(--transition-fast);
+    }
+
+    .about-text p:hover {
+        transform: translateX(10px);
+    }
+
+    .about-visual {
+        flex: 1;
+        position: relative;
+        height: min(500px, 50vw);
+        border-radius: var(--border-radius-lg);
+        overflow: hidden;
+        box-shadow: 0 40px 80px var(--shadow-medium);
+        background: var(--gradient-accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 5px solid var(--color-primary);
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0); }
+        50% { transform: translateY(-20px) rotate(2deg); }
+    }
+
+    .budare-img {
+        width: 90%;
+        height: 90%;
+        background: linear-gradient(135deg, var(--color-medium), #6b533a);
+        border-radius: 50%;
+        position: relative;
+        box-shadow: 
+            inset 0 0 50px rgba(0,0,0,0.4),
+            0 30px 80px rgba(0,0,0,0.4);
+        border: 10px solid var(--color-accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .budare-img::after {
+        content: '';
+        position: absolute;
+        top: 10%;
+        left: 10%;
+        width: 80%;
+        height: 80%;
+        border-radius: 50%;
+        background: radial-gradient(circle at center, var(--color-light-alt) 20%, transparent 70%);
+        box-shadow: 0 0 60px rgba(255, 209, 102, 0.8);
+        animation: pulse 3s infinite;
+    }
+
+    /* ===== BUILD SECTION MEJORADA ===== */
+    .build-section {
+        background: var(--gradient-primary);
+        color: rgb(0, 0, 0);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .build-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+            radial-gradient(circle at 20% 80%, rgba(255, 209, 102, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(255, 209, 102, 0.1) 0%, transparent 50%);
+        z-index: 0;
+    }
+
+    .build-header {
+        text-align: center;
+        margin-bottom: 60px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .build-header h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2.5rem, 5vw, 3.5rem);
+        color: var(--color-accent);
+        margin-bottom: 20px;
+    }
+
+    .build-header p {
+        font-size: 1.3rem;
+        color: rgba(41, 41, 41, 0.9);
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .build-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: var(--border-radius-lg);
+        padding: 40px;
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 2px solid rgba(255, 209, 102, 0.3);
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (min-width: 992px) {
+        .build-wrapper {
+            flex-direction: row;
+        }
+    }
+
+    .build-steps {
+        flex: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .build-step {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 30px;
+        border-radius: var(--border-radius-md);
+        border: 2px solid rgba(255, 209, 102, 0.4);
+        transition: all var(--transition-fast);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .build-step:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .step-title {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: var(--color-accent);
+    }
+
+    .step-title i {
+        font-size: 2.2rem;
+        background: var(--gradient-accent);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .build-step p {
+        color: rgba(255, 255, 255, 0.95);
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+        line-height: 1.7;
+    }
+
+    .ingredients-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .ingredient-card {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 25px 15px;
+        border-radius: var(--border-radius-md);
+        text-align: center;
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .ingredient-card:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: translateY(-8px) scale(1.05);
+        border-color: var(--color-accent);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .ingredient-card.selected {
+        background: rgba(255, 209, 102, 0.3);
+        border-color: var(--color-accent);
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(255, 209, 102, 0.3);
+    }
+
+    .ingredient-card.selected::after {
+        content: '✓';
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 25px;
+        height: 25px;
+        background: var(--color-success);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1rem;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .ingredient-icon {
+        font-size: 3rem;
+        margin-bottom: 5px;
+        transition: transform var(--transition-fast);
+    }
+
+    .ingredient-card:hover .ingredient-icon {
+        transform: scale(1.2) rotate(10deg);
+    }
+
+    .ingredient-name {
+        font-weight: 700;
+        font-size: 1rem;
+        color: white;
+        line-height: 1.3;
+    }
+
+    .ingredient-price {
+        color: var(--color-accent);
+        font-weight: 800;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    /* Cart Summary Mejorado */
+    .cart-summary {
+        flex: 1;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 242, 231, 0.9));
+        padding: 35px;
+        border-radius: var(--border-radius-lg);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        position: sticky;
+        top: 120px;
+        max-width: 400px;
+        margin: 0 auto;
+        border: 2px solid rgba(255, 209, 102, 0.5);
+    }
+
+    @media (max-width: 991px) {
+        .cart-summary {
+            position: static;
+            max-width: 100%;
+        }
+    }
+
+    .cart-title {
+        font-size: 1.8rem;
+        color: var(--color-primary);
+        margin-bottom: 25px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .cart-title i {
+        color: var(--color-secondary);
+        font-size: 2rem;
+    }
+
+    .cart-items {
+        margin-bottom: 25px;
+        max-height: 300px;
+        overflow-y: auto;
+        padding-right: 10px;
+    }
+
+    .cart-items::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .cart-items::-webkit-scrollbar-track {
+        background: rgba(60, 47, 40, 0.1);
+        border-radius: 3px;
+    }
+
+    .cart-items::-webkit-scrollbar-thumb {
+        background: var(--color-accent);
+        border-radius: 3px;
+    }
+
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(60, 47, 40, 0.1);
+        transition: background-color var(--transition-fast);
+        border-radius: var(--border-radius-sm);
+        padding: 12px 15px;
+    }
+
+    .cart-item:hover {
+        background: rgba(255, 209, 102, 0.1);
+    }
+
+    .cart-total {
+        font-size: 2rem;
+        font-weight: 900;
+        color: var(--color-secondary);
+        text-align: center;
+        margin: 25px 0;
+        padding: 20px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0), rgba(237, 231, 248, 0.8));
+        border-radius: var(--border-radius-md);
+        border: 2px solid var(--color-accent);
+        box-shadow: 0 10px 30px rgba(255, 209, 102, 0.2);
+    }
+
+    .cart-total span {
+        background: var(--gradient-secondary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .cart-actions {
+        text-align: center;
+        margin-top: 25px;
+    }
+
+    /* ===== MENU SECTION MEJORADA ===== */
+    .menu {
+        background: linear-gradient(135deg, var(--color-light-alt), var(--color-light));
+        position: relative;
+        overflow: hidden;
+    }
+
+    .menu-intro {
+        text-align: center;
+        max-width: 800px;
+        margin: 0 auto 60px;
+        font-size: clamp(1.2rem, 2vw, 1.4rem);
+        color: var(--color-dark);
+        font-weight: 500;
+        background: white;
+        padding: 30px;
+        border-radius: var(--border-radius-lg);
+        box-shadow: 0 20px 60px var(--shadow-light);
+        border: 2px solid var(--color-accent);
+    }
+
+    .menu-intro strong {
+        color: var(--color-primary);
+        font-weight: 700;
+    }
+
+    .menu-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 50px;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 1;
+    }
+
+    .tab-btn {
+        padding: 18px 40px;
+        background: white;
+        border: 3px solid var(--color-primary);
+        color: var(--color-primary);
+        border-radius: var(--border-radius-xl);
+        font-weight: 800;
+        cursor: pointer;
+        transition: all var(--transition-medium);
+        font-size: 1.1rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .tab-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.7s;
+    }
+
+    .tab-btn:hover::before {
+        left: 100%;
+    }
+
+    .tab-btn.active {
+        background: var(--gradient-primary);
+        color: white;
+        border-color: var(--color-primary);
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(42, 92, 61, 0.3);
+    }
+
+    .tab-btn:not(.active):hover {
+        background: var(--color-primary);
+        color: white;
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(42, 92, 61, 0.4);
+    }
+
+    .menu-items {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        position: relative;
+        z-index: 1;
+    }
+
+    @media (min-width: 768px) {
+        .menu-items {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (min-width: 1200px) {
+        .menu-items {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .menu-item {
+        background: white;
+        border-radius: var(--border-radius-lg);
+        overflow: hidden;
+        box-shadow: 0 25px 70px var(--shadow-medium);
+        transition: all var(--transition-medium);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        border: 3px solid transparent;
+        background-clip: padding-box;
+        height: 100%;
+    }
+
+    .menu-item:hover {
+        transform: translateY(-15px) scale(1.02);
+        box-shadow: 0 40px 100px var(--shadow-heavy);
+        border-color: var(--color-accent);
+    }
+
+    .menu-item-image {
+        height: 250px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .menu-item-image::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.7));
+        z-index: 1;
+    }
+
+    .menu-item-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform var(--transition-medium);
+    }
+
+    .menu-item:hover .menu-item-img {
+        transform: scale(1.1);
+    }
+
+    .menu-item-tag {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: var(--gradient-secondary);
+        color: white;
+        padding: 12px 25px;
+        border-radius: var(--border-radius-xl);
+        font-size: 0.9rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        z-index: 2;
+        box-shadow: 0 10px 30px rgba(197, 58, 32, 0.4);
+        animation: pulse 2s infinite;
+        text-transform: uppercase;
+    }
+
+    .menu-item-content {
+        padding: 30px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        z-index: 1;
+    }
+
+    .menu-item-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        align-items: flex-start;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .menu-item-name {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.5rem, 3vw, 1.8rem);
+        color: var(--color-primary);
+        line-height: 1.2;
+        flex: 1;
+    }
+
+    .menu-item-name-es {
+        font-size: 1rem;
+        color: var(--color-medium);
+        font-style: italic;
+        margin-top: 5px;
+        font-weight: 500;
+    }
+
+    .menu-item-price {
+        font-size: clamp(1.5rem, 3vw, 1.8rem);
+        color: var(--color-secondary);
+        font-weight: 900;
+        white-space: nowrap;
+        background: var(--gradient-secondary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .menu-item-ingredients {
+        color: var(--color-dark);
+        margin-bottom: 25px;
+        flex: 1;
+        font-size: 1.1rem;
+        line-height: 1.7;
+        opacity: 0.9;
+    }
+
+    .price-breakdown {
+        background: linear-gradient(135deg, var(--color-light-alt), #f0e6d2);
+        padding: 25px;
+        border-radius: var(--border-radius-md);
+        margin-top: 15px;
+        border-left: 5px solid var(--color-accent);
+        box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .price-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1rem;
+        margin-bottom: 10px;
+        font-weight: 500;
+        padding: 8px 0;
+        border-bottom: 1px dashed rgba(60, 47, 40, 0.1);
+    }
+
+    .price-row:last-child {
+        border-bottom: none;
+    }
+
+    .price-total {
+        font-weight: 900;
+        color: var(--color-secondary);
+        font-size: 1.4rem;
+        border-top: 2px solid var(--color-medium);
+        padding-top: 15px;
+        margin-top: 15px;
+        text-align: right;
+    }
+
+    .menu-item-actions {
+        margin-top: 25px;
+        text-align: center;
+    }
+
+    .menu-item-actions .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 18px;
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .delivery-note {
+        font-size: 0.9rem;
+        color: var(--color-medium);
+        margin-top: 12px;
+        font-style: italic;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    /* ===== LOCATION SECTION MEJORADA ===== */
+    .location {
+        background: var(--gradient-primary);
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .location::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('img/location-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        opacity: 0.1;
+        z-index: 0;
+    }
+
+    .section-title-location h2 {
+        color: white;
+    }
+
+    .section-title-location h2::after {
+        background: var(--gradient-accent);
+    }
+
+    .section-title-location .section-subtitle {
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .location-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 60px;
+    }
+
+    @media (min-width: 992px) {
+        .location-content {
+            flex-direction: row;
+            align-items: center;
+        }
+    }
+
+    .location-text {
+        flex: 1;
+    }
+
+    .location-text h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 4vw, 2.5rem);
+        color: var(--color-accent);
+        margin-bottom: 30px;
+    }
+
+    .location-text p {
+        font-size: clamp(1.1rem, 2vw, 1.25rem);
+        margin-bottom: 25px;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.95);
+        background: rgba(255, 255, 255, 0.1);
+        padding: 25px;
+        border-radius: var(--border-radius-md);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .location-features {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 40px;
+    }
+
+    @media (min-width: 768px) {
+        .location-features {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    .location-feature {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 20px;
+        border-radius: var(--border-radius-md);
+        transition: all var(--transition-fast);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .location-feature:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateX(10px);
+        border-color: var(--color-accent);
+    }
+
+    .location-feature i {
+        color: var(--color-accent);
+        font-size: 2rem;
+        min-width: 50px;
+        text-align: center;
+    }
+
+    .location-feature div {
+        flex: 1;
+    }
+
+    .location-feature strong {
+        color: var(--color-accent);
+        font-weight: 700;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .location-map {
+        flex: 1;
+        border-radius: var(--border-radius-lg);
+        overflow: hidden;
+        box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+        height: 500px;
+        background-color: var(--color-dark);
+        border: 5px solid var(--color-accent);
+        position: relative;
+    }
+
+    .location-map::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(255, 209, 102, 0.1), transparent);
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .location-map iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        position: relative;
+        z-index: 0;
+    }
+
+    .location-cta {
+        margin-top: 40px;
+        text-align: center;
+    }
+
+    .location-cta .btn {
+        font-size: 1.2rem;
+        padding: 20px 45px;
+    }
+
+    /* ===== CTA SECTION MEJORADA ===== */
+    .cta {
+        background: 
+            linear-gradient(rgba(42, 92, 61, 0.9), rgba(30, 71, 46, 0.95)),
+            url('img/ChatGPT_Image_4_feb_2026__01_20_20_a.m.-removebg-preview.png') center/cover fixed;
+        color: white;
+        text-align: center;
+        padding: clamp(100px, 15vw, 180px) 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+            radial-gradient(circle at 20% 30%, rgba(255, 209, 102, 0.2) 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, rgba(197, 58, 32, 0.2) 0%, transparent 50%);
+        animation: pulse 4s infinite alternate;
+        z-index: 0;
+    }
+
+    .cta-content {
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .cta h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(3rem, 7vw, 4.5rem);
+        margin-bottom: 30px;
+        color: white;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        line-height: 1.1;
+    }
+
+    .cta p {
+        font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+        margin-bottom: 50px;
+        color: rgba(255, 255, 255, 0.95);
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.8;
+    }
+
+    .cta-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+        justify-content: center;
+        margin-bottom: 80px;
+    }
+
+    .cta-features {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 60px;
+        margin-top: 80px;
+        position: relative;
+    }
+
+    .cta-features::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 209, 102, 0.5), transparent);
+    }
+
+    .cta-feature {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        min-width: 180px;
+        transition: transform var(--transition-fast);
+    }
+
+    .cta-feature:hover {
+        transform: translateY(-10px);
+    }
+
+    .cta-feature i {
+        font-size: 3.5rem;
+        color: var(--color-accent);
+        animation: bounce 3s infinite;
+        background: rgba(255, 255, 255, 0.1);
+        width: 100px;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 2px solid rgba(255, 209, 102, 0.3);
+    }
+
+    .cta-feature p {
+        margin: 0;
+        font-size: 1.2rem;
+        color: white;
+        font-weight: 600;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ===== ORDER MODAL MEJORADO ===== */
+    .order-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 2000;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .modal-content {
+        background: linear-gradient(135deg, var(--color-light), var(--color-light-alt));
+        padding: clamp(40px, 6vw, 60px);
+        border-radius: var(--border-radius-lg);
+        max-width: 600px;
+        width: 100%;
+        box-shadow: 0 50px 150px rgba(0, 0, 0, 0.5);
+        position: relative;
+        animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 3px solid var(--color-accent);
+        overflow: hidden;
+    }
+
+    @keyframes slideIn {
+        from { 
+            opacity: 0; 
+            transform: translateY(-100px) scale(0.9); 
+        }
+        to { 
+            opacity: 1; 
+            transform: translateY(0) scale(1); 
+        }
+    }
+
+    .modal-content::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: var(--gradient-accent);
+        z-index: 1;
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 25px;
+        right: 25px;
+        background: var(--gradient-accent);
+        border: none;
+        font-size: 1.8rem;
+        color: var(--color-dark);
+        cursor: pointer;
+        transition: all var(--transition-fast);
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        box-shadow: 0 5px 20px rgba(255, 209, 102, 0.3);
+        z-index: 2;
+    }
+
+    .modal-close:hover {
+        color: var(--color-secondary);
+        transform: rotate(90deg) scale(1.1);
+        box-shadow: 0 8px 25px rgba(255, 209, 102, 0.4);
+    }
+
+    .modal-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        color: var(--color-primary);
+        margin-bottom: 30px;
+        text-align: center;
+        padding-top: 10px;
+        position: relative;
+    }
+
+    .zone-warning {
+        background: var(--gradient-accent);
+        padding: 25px;
+        border-radius: var(--border-radius-md);
+        margin-bottom: 30px;
+        text-align: center;
+        font-weight: 800;
+        color: var(--color-dark);
+        box-shadow: 0 10px 30px rgba(255, 209, 102, 0.3);
+        border: 2px solid var(--color-accent-dark);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .zone-warning i {
+        margin-right: 12px;
+        font-size: 1.5rem;
+        animation: shake 1.5s infinite;
+    }
+
+    .form-group {
+        margin-bottom: 30px;
+        position: relative;
+    }
+
+    .form-group label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+        font-weight: 700;
+        color: var(--color-dark);
+        font-size: 1.1rem;
+    }
+
+    .form-group label i {
+        color: var(--color-secondary);
+        font-size: 1.2rem;
+        width: 24px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 18px 20px;
+        border: 2px solid rgba(60, 47, 40, 0.2);
+        border-radius: var(--border-radius-md);
+        font-size: 1.1rem;
+        transition: all var(--transition-fast);
+        background: white;
+        font-family: 'Poppins', sans-serif;
+        color: var(--color-dark);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--color-accent);
+        box-shadow: 0 10px 30px rgba(255, 209, 102, 0.2);
+        transform: translateY(-2px);
+    }
+
+    .form-control.error {
+        border-color: var(--color-secondary);
+        background: rgba(197, 58, 32, 0.05);
+    }
+
+    .error-message {
+        color: var(--color-secondary);
+        font-size: 0.95rem;
+        margin-top: 8px;
+        display: none;
+        font-weight: 600;
+        padding-left: 5px;
+        animation: shake 0.5s ease;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 22px;
+        font-size: 1.3rem;
+        background: var(--gradient-secondary);
+        color: white;
+        border: none;
+        border-radius: var(--border-radius-xl);
+        cursor: pointer;
+        transition: all var(--transition-medium);
+        font-weight: 800;
+        letter-spacing: 1px;
+        box-shadow: 0 15px 40px rgba(197, 58, 32, 0.3);
+        text-transform: uppercase;
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 25px 60px rgba(197, 58, 32, 0.4);
+    }
+
+    .submit-btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+        opacity: 0.7;
+    }
+
+    .success-message {
+        background: linear-gradient(135deg, var(--color-success), #218838);
+        color: white;
+        padding: 25px;
+        border-radius: var(--border-radius-md);
+        text-align: center;
+        margin-top: 25px;
+        font-weight: 700;
+        display: none;
+        animation: slideIn 0.5s ease-out;
+        box-shadow: 0 10px 30px rgba(40, 167, 69, 0.3);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .success-message i {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        display: block;
+        animation: bounce 2s infinite;
+    }
+
+    /* ===== FOOTER MEJORADO ===== */
+    footer {
+        background: linear-gradient(135deg, #2C2419, #1A140F);
+        color: var(--color-light);
+        padding: 100px 0 40px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    footer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: var(--gradient-accent);
+    }
+
+    .footer-content {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 60px;
+        margin-bottom: 60px;
+        position: relative;
+        z-index: 1;
+    }
+
+    @media (min-width: 768px) {
+        .footer-content {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+        }
+    }
+
+    .footer-about {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .footer-logo {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .footer-logo-img {
+        height: 200px;
+        width: auto;
+        aspect-ratio: 1;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+        border-radius: 50%;
+        border: 3px solid var(--color-accent);
+        padding: 3px;
+        background: rgba(255, 255, 255, 0);
+    }
+
+    .footer-logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+    }
+
+    .footer-logo-main {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.5rem;
+        color: white;
+        line-height: 1.1;
+        font-weight: 900;
+    }
+
+    .footer-logo-sub {
+        font-size: 1rem;
+        color: var(--color-accent);
+        font-family: 'Montserrat', sans-serif;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-top: 3px;
+        font-weight: 600;
+    }
+
+    .footer-phrase {
+        font-style: italic;
+        color: var(--color-accent);
+        font-size: 1.3rem;
+        margin-top: 20px;
+        font-weight: 600;
+        line-height: 1.5;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: var(--border-radius-md);
+        border-left: 4px solid var(--color-accent);
+    }
+
+    .footer-social h4 {
+        color: white;
+        margin-bottom: 25px;
+        font-size: 1.4rem;
+        font-weight: 700;
+        position: relative;
+        padding-bottom: 15px;
+    }
+
+    .footer-social h4::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: var(--gradient-accent);
+        border-radius: 2px;
+    }
+
+    .social-icons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .social-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        text-decoration: none;
+        transition: all var(--transition-medium);
+        font-size: 1.5rem;
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .social-icon::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.7s;
+    }
+
+    .social-icon:hover::before {
+        left: 100%;
+    }
+
+    .social-icon:hover {
+        transform: translateY(-10px) scale(1.1);
+        border-color: var(--color-accent);
+        box-shadow: 0 15px 40px rgba(255, 209, 102, 0.3);
+    }
+
+    .social-icon.instagram:hover { background: linear-gradient(135deg, #E4405F, #833AB4); }
+    .social-icon.facebook:hover { background: linear-gradient(135deg, #1877F2, #0A5BC4); }
+    .social-icon.tripadvisor:hover { background: linear-gradient(135deg, #34E0A1, #00A680); }
+    .social-icon.whatsapp:hover { background: linear-gradient(135deg, #25D366, #1DA851); }
+
+    .footer-links h4, 
+    .footer-contact h4 {
+        color: white;
+        margin-bottom: 25px;
+        font-size: 1.4rem;
+        font-weight: 700;
+        position: relative;
+        padding-bottom: 15px;
+    }
+
+    .footer-links h4::after,
+    .footer-contact h4::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: var(--gradient-accent);
+        border-radius: 2px;
+    }
+
+    .footer-links ul {
+        list-style: none;
+    }
+
+    .footer-links li {
+        margin-bottom: 15px;
+    }
+
+    .footer-links a {
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        transition: all var(--transition-fast);
+        font-size: 1.1rem;
+        display: block;
+        padding: 12px 0;
+        position: relative;
+        padding-left: 0;
+    }
+
+    .footer-links a::before {
+        content: '→';
+        position: absolute;
+        left: -20px;
+        opacity: 0;
+        transition: all var(--transition-fast);
+        color: var(--color-accent);
+    }
+
+    .footer-links a:hover {
+        color: var(--color-accent);
+        padding-left: 25px;
+        transform: translateX(5px);
+    }
+
+    .footer-links a:hover::before {
+        opacity: 1;
+        left: 0;
+    }
+
+    .footer-contact p {
+        color: rgba(255, 255, 255, 0.85);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    .footer-contact i {
+        color: var(--color-accent);
+        font-size: 1.3rem;
+        min-width: 25px;
+        text-align: center;
+    }
+
+    .ceo-section {
+        margin-top: 30px;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .ceo-title {
+        font-size: 1.1rem;
+        color: var(--color-accent);
+        margin-bottom: 8px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .ceo-name {
+        font-weight: 800;
+        color: white;
+        font-size: 1.5rem;
+        margin-bottom: 5px;
+    }
+
+    .ceo-company {
+        color: rgba(255, 255, 255, 0.7);
+        font-style: italic;
+        font-size: 1.1rem;
+    }
+
+    .footer-cta {
+        margin-top: 30px;
+    }
+
+    .footer-cta .btn {
+        width: 100%;
+        justify-content: center;
+        font-size: 1rem;
+        padding: 16px;
+    }
+
+    .copyright {
+        text-align: center;
+        padding-top: 40px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.6;
+        position: relative;
+        z-index: 1;
+    }
+
+    .copyright strong {
+        color: var(--color-accent);
+        font-weight: 700;
+    }
+
+    /* ===== MOBILE MENU MEJORADO ===== */
+    .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: min(90%, 400px);
+        height: 100vh;
+        height: 100dvh;
+        background: linear-gradient(135deg, var(--color-light), var(--color-light-alt));
+        box-shadow: -10px 0 60px var(--shadow-heavy);
+        z-index: 1001;
+        padding: 50px 30px;
+        transition: all var(--transition-medium);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        border-left: 3px solid var(--color-accent);
+    }
+
+    .mobile-menu.active {
+        right: 0;
+    }
+
+    .mobile-menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 50px;
+        padding-bottom: 25px;
+        border-bottom: 2px solid rgba(139, 107, 77, 0.3);
+    }
+
+    .mobile-menu-logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .mobile-menu-logo-img {
+        height: 60px;
+        width: auto;
+        aspect-ratio: 1;
+        object-fit: contain;
+        border-radius: 50%;
+        border: 2px solid var(--color-accent);
+        padding: 2px;
+        background: white;
+    }
+
+    .mobile-menu-logo-text {
+        font-family: 'Playfair Display', serif;
+        font-size: 2rem;
+        color: var(--color-primary);
+        font-weight: 900;
+    }
+
+    .mobile-menu-close {
+        background: var(--gradient-accent);
+        border: none;
+        font-size: 1.8rem;
+        color: var(--color-dark);
+        cursor: pointer;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        transition: all var(--transition-fast);
+        box-shadow: 0 5px 20px rgba(255, 209, 102, 0.3);
+    }
+
+    .mobile-menu-close:hover {
+        transform: rotate(90deg) scale(1.1);
+        box-shadow: 0 8px 25px rgba(255, 209, 102, 0.4);
+    }
+
+    .mobile-menu-links ul {
+        list-style: none;
+    }
+
+    .mobile-menu-links li {
+        margin-bottom: 25px;
+    }
+
+    .mobile-menu-links a {
+        text-decoration: none;
+        color: var(--color-dark);
+        font-size: 1.8rem;
+        font-weight: 700;
+        transition: all var(--transition-fast);
+        display: block;
+        padding: 15px 0;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .mobile-menu-links a i {
+        font-size: 1.5rem;
+        color: var(--color-secondary);
+        width: 30px;
+        text-align: center;
+    }
+
+    .mobile-menu-links a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 3px;
+        background: var(--gradient-accent);
+        transition: width var(--transition-fast);
+        border-radius: 3px;
+    }
+
+    .mobile-menu-links a:hover {
+        color: var(--color-primary);
+        padding-left: 10px;
+    }
+
+    .mobile-menu-links a:hover::after {
+        width: 100%;
+    }
+
+    .mobile-menu-contact {
+        margin-top: auto;
+        padding-top: 40px;
+        border-top: 2px solid rgba(139, 107, 77, 0.3);
+    }
+
+    .mobile-menu-contact p {
+        color: var(--color-dark);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .mobile-menu-contact i {
+        color: var(--color-primary);
+        font-size: 1.3rem;
+        width: 25px;
+        text-align: center;
+    }
+
+    .ceo-mobile {
+        margin-top: 30px;
+        padding-top: 30px;
+        border-top: 1px solid rgba(139, 107, 77, 0.3);
+    }
+
+    .ceo-mobile-text {
+        font-size: 1rem;
+        color: var(--color-dark);
+        font-weight: 600;
+        line-height: 1.6;
+    }
+
+    .ceo-mobile-name {
+        font-weight: 800;
+        color: var(--color-primary);
+        font-size: 1.3rem;
+        margin-top: 5px;
+        display: block;
+    }
+
+    .overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.8);
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all var(--transition-medium);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+    }
+
+    .overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* ===== COMPONENTES UTILITARIOS ===== */
+    .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 5px;
+        background: var(--gradient-accent);
+        z-index: 9999;
+        transition: width 0.3s ease;
+        box-shadow: 0 2px 10px rgba(255, 209, 102, 0.3);
+    }
+
+    .floating-whatsapp {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: linear-gradient(135deg, #25D366, #1DA851);
+        color: white;
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
+        z-index: 100;
+        transition: all var(--transition-medium);
+        font-size: 2rem;
+        text-decoration: none;
+        animation: pulse 2s infinite;
+        border: 3px solid white;
+    }
+
+    .floating-whatsapp:hover {
+        transform: scale(1.15) rotate(15deg);
+        box-shadow: 0 20px 50px rgba(37, 211, 102, 0.6);
+    }
+
+    .floating-whatsapp:active {
+        transform: scale(1.05);
+    }
+
+    .loading {
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: white;
+        animation: spin 1s linear infinite;
+    }
+
+    /* ===== MEDIA QUERIES ===== */
+    @media (max-width: 991px) {
+        .menu-toggle {
+            display: flex;
+        }
+        
+        .nav-links {
+            display: none;
+        }
+        
+        .hero-content {
+            margin: 0 20px;
+        }
+        
+        .price-comparison {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .price-option {
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .cta-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .cta-buttons .btn {
+            width: 100%;
+            max-width: 350px;
+        }
+        
+        .footer-content {
+            gap: 40px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .hero-title {
+            font-size: 2.8rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.6rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+        }
+        
+        .ingredients-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .cart-summary {
+            position: static;
+            max-width: 100%;
+        }
+        
+        .tab-btn {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .cta-features {
+            gap: 40px;
+        }
+        
+        .cta-feature {
+            min-width: 140px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .logo-img,
+        .mobile-menu-logo-img {
+            height: 55px;
+        }
+        
+        .logo-main {
+            font-size: 1.6rem;
+        }
+        
+        .hero-title {
+            font-size: 2.2rem;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 1.8rem;
+        }
+        
+        .ingredients-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .btn {
+            padding: 16px 30px;
+            font-size: 1rem;
+        }
+        
+        .menu-tabs {
+            flex-direction: column;
+        }
+        
+        .footer-logo {
+            flex-direction: column;
+            text-align: center;
+            gap: 15px;
+        }
+    }
+
+    /* ===== REDUCED MOTION SUPPORT ===== */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+        
+        .hero-content,
+        .modal-content {
+            animation: none;
+        }
+        
+        .hero-badge,
+        .menu-item-tag,
+        .banner-icon,
+        .cta-feature i,
+        .floating-whatsapp,
+        .success-message i {
+            animation: none;
+        }
+        
+        .btn:hover,
+        .menu-item:hover,
+        .location-feature:hover,
+        .social-icon:hover,
+        .price-option:hover,
+        .ingredient-card:hover,
+        .build-step:hover,
+        .about-text p:hover,
+        .footer-links a:hover,
+        .cta-feature:hover,
+        .tab-btn:hover {
+            transform: none;
+        }
+    }
+
+    /* ===== DARK MODE SUPPORT ===== */
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --color-light: #1A1A1A;
+            --color-light-alt: #2A2A2A;
+            --color-dark: #E0E0E0;
+            --color-medium: #A0A0A0;
+        }
+        
+        body {
+            background-color: var(--color-light);
+            color: var(--color-dark);
+        }
+        
+        .menu,
+        .about {
+            background: #2A2A2A;
+        }
+        
+        .menu-item {
+            background: #333;
+        }
+        
+        .form-control {
+            background: #333;
+            color: var(--color-dark);
+            border-color: #555;
+        }
+        
+        .price-breakdown {
+            background: #3A3A3A;
+        }
+    }
+
+    /* ===== PRINT STYLES ===== */
+    @media print {
+        .menu-toggle,
+        .floating-whatsapp,
+        .btn,
+        iframe,
+        .order-modal,
+        .scroll-progress,
+        .hero-badge,
+        .menu-item-tag,
+        .banner-icon {
+            display: none !important;
+        }
+        
+        body {
+            color: #000;
+            background: #fff;
+            font-size: 12pt;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 40px 0;
+            page-break-inside: avoid;
+        }
+        
+        .hero {
+            min-height: auto;
+            background: none !important;
+        }
+        
+        .hero-content {
+            background: none;
+            box-shadow: none;
+            margin: 0;
+            padding: 0;
+            border: none;
+        }
+        
+        .menu-items {
+            grid-template-columns: 1fr !important;
+        }
+        
+        .menu-item {
+            break-inside: avoid;
+            box-shadow: none !important;
+            border: 1px solid #ddd !important;
+        }
+        
+        a {
+            color: #000 !important;
+            text-decoration: underline;
+        }
+        
+        .btn {
+            border: 1px solid #000 !important;
+            background: none !important;
+            color: #000 !important;
+        }
+    }
+
+    /* ===== ESTILOS ESPECIALES ===== */
+    .highlight {
+        background: linear-gradient(120deg, var(--color-accent) 0%, var(--color-accent) 100%);
+        background-repeat: no-repeat;
+        background-size: 100% 0.4em;
+        background-position: 0 88%;
+        transition: background-size 0.25s ease-in;
+        padding: 0 3px;
+    }
+
+    .highlight:hover {
+        background-size: 100% 88%;
+    }
+
+    .pulse-once {
+        animation: pulse 1s ease;
+    }
+
+    .fade-in {
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    .slide-in-left {
+        animation: slideInLeft 0.8s ease-out;
+    }
+
+    .slide-in-right {
+        animation: slideInRight 0.8s ease-out;
+    }
+
+    @keyframes slideInLeft {
+        from { 
+            opacity: 0; 
+            transform: translateX(-50px); 
+        }
+        to { 
+            opacity: 1; 
+            transform: translateX(0); 
+        }
+    }
+
+    @keyframes slideInRight {
+        from { 
+            opacity: 0; 
+            transform: translateX(50px); 
+        }
+        to { 
+            opacity: 1; 
+            transform: translateX(0); 
+        }
+    }
+
+    /* Tooltips */
+    .tooltip {
+        position: relative;
+        display: inline-block;
+        cursor: help;
+    }
+
+    .tooltip .tooltip-text {
+        visibility: hidden;
+        width: 200px;
+        background-color: var(--color-dark);
+        color: white;
+        text-align: center;
+        padding: 10px;
+        border-radius: var(--border-radius-sm);
+        position: absolute;
+        z-index: 1000;
+        bottom: 125%;
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-size: 0.9rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .tooltip .tooltip-text::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        margin-left: -5px;
+        border-width: 5px;
+        border-style: solid;
+        border-color: var(--color-dark) transparent transparent transparent;
+    }
+
+    .tooltip:hover .tooltip-text {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    /* Contador de ingredientes */
+    .ingredient-counter {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: var(--gradient-secondary);
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 0.9rem;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        z-index: 2;
+    }
+
+    /* Badge especial para combos */
+    .combo-badge {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: var(--gradient-cta);
+        color: white;
+        padding: 10px 20px;
+        border-radius: var(--border-radius-xl);
+        font-size: 0.9rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        z-index: 2;
+        box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        text-transform: uppercase;
+        animation: pulse 2s infinite;
+    }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/18296403859" target="_blank" class="floating-whatsapp" aria-label="Pedir por WhatsApp" rel="noopener">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#home" class="logo">
+                <img src="img/aarepa final.png" alt="EL AREPERO - Auténticas Arepas Venezolanas" class="logo-img">
+                <div class="logo-text">
+                    <span class="logo-main">EL AREPERO</span>
+                    <span class="logo-sub">Auténticas Arepas Venezolanas</span>
+                </div>
+            </a>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="#home" class="active"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="#tradition"><i class="fas fa-history"></i> Tradición</a></li>
+                    <li><a href="#menu"><i class="fas fa-utensils"></i> Menú</a></li>
+                    <li><a href="#build"><i class="fas fa-plus-circle"></i> Arma tu Arepa</a></li>
+                    <li><a href="#location"><i class="fas fa-map-marker-alt"></i> Ubicación</a></li>
+                    <li><a href="#contact"><i class="fas fa-phone-alt"></i> Contacto</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="overlay" id="overlay"></div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil" role="navigation">
+        <div class="mobile-menu-header">
+            <div class="mobile-menu-logo">
+                <img src="img/Arepa Estrella.png" alt="EL AREPERO" class="mobile-menu-logo-img">
+                <div class="mobile-menu-logo-text">EL AREPERO</div>
+            </div>
+            <button class="mobile-menu-close" id="menuClose" aria-label="Cerrar menú">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-links">
+            <ul>
+                <li><a href="#home"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="#tradition"><i class="fas fa-history"></i> Nuestra Tradición</a></li>
+                <li><a href="#menu"><i class="fas fa-utensils"></i> Menú</a></li>
+                <li><a href="#build"><i class="fas fa-plus-circle"></i> Arma tu Arepa</a></li>
+                <li><a href="#location"><i class="fas fa-map-marker-alt"></i> Ubicación</a></li>
+                <li><a href="#contact"><i class="fas fa-phone-alt"></i> Contacto</a></li>
+            </ul>
+        </div>
+        <div class="mobile-menu-contact">
+            <p><i class="fas fa-map-marker-alt"></i> Av. Barceló, Punta Cana</p>
+            <p><i class="fas fa-phone"></i> <strong>+1 (829) 640-3859</strong></p>
+            <p><i class="fas fa-clock"></i> <strong>24/7</strong> - Siempre abierto</p>
+            <div class="ceo-mobile">
+                <p class="ceo-mobile-text">
+                    <strong>Creador y CEO:</strong><br>
+                    <span class="ceo-mobile-name">Troy Master</span><br>
+                    <em>CEO de Multizona</em>
+                </p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">EL AREPERO</h1>
+                <p class="hero-subtitle">¡Sabor Venezolano Auténtico en Punta Cana!</p>
+                <p class="hero-text">Descubre el verdadero sabor de Venezuela en cada bocado. Nuestras arepas artesanales, preparadas con ingredientes premium y la tradicional técnica del budaré, te transportarán directo a las calles de Caracas.</p>
+                <div class="hero-buttons">
+                    <a href="#build" class="btn btn-cta">
+                        <i class="fas fa-play-circle"></i> ¡CREA TU AREPA IDEAL!
+                    </a>
+                    <a href="#menu" class="btn btn-accent">
+                        <i class="fas fa-star"></i> VER MENÚ COMPLETO
+                    </a>
+                    <a href="https://wa.me/18296403859" target="_blank" class="btn btn-whatsapp" rel="noopener">
+                        <i class="fab fa-whatsapp"></i> PEDIR AHORA
+                    </a>
+                </div>
+                <div class="hero-badge">
+                    <i class="fas fa-bolt"></i> ¡NUEVO! Constructor interactivo de arepas
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Banner -->
+    <div class="banner price-banner">
+        <div class="container">
+            <div class="banner-content">
+                <div class="banner-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="banner-text">
+                    <span class="banner-highlight">¡OFERTA ESPECIAL!</span> Arepa base solo RD$100 + RD$60 por ingrediente
+                </div>
+                <div class="banner-subtext">
+                    Arma tu arepa perfecta o elige nuestras combinaciones premium. ¡Máxima personalización al mejor precio!
+                </div>
+                <div class="price-comparison">
+                    <div class="price-option">
+                        <div class="price-option-title"><i class="fas fa-wallet"></i> Económica</div>
+                        <div class="price-option-desc">Arepa + 2 ingredientes = RD$220</div>
+                    </div>
+                    <div class="price-option">
+                        <div class="price-option-title"><i class="fas fa-thumbs-up"></i> Recomendada</div>
+                        <div class="price-option-desc">Arepa + 4 ingredientes = RD$340</div>
+                    </div>
+                    <div class="price-option">
+                        <div class="price-option-title"><i class="fas fa-gem"></i> Premium</div>
+                        <div class="price-option-desc">Arepa + 6 ingredientes = RD$460</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 24/7 Banner -->
+    <div class="banner banner-24h">
+        <div class="container">
+            <div class="banner-content">
+                <div class="banner-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="banner-text">
+                    <span class="banner-highlight">ABIERTO 24 HORAS / 7 DÍAS</span>
+                </div>
+                <div class="banner-subtext">
+                    Desayuno, almuerzo, cena o madrugada... ¡Tu antojo de arepa nunca espera! Servicio ininterrumpido.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promotion Banner -->
+    <div class="banner promo-banner">
+        <div class="container">
+            <div class="banner-content">
+                <div class="banner-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="banner-text">
+                    <span class="banner-highlight">PROMO EXCLUSIVA:</span> ¡2 arepas especiales por solo RD$800!
+                </div>
+                <div class="banner-subtext">
+                    Llévate 2 arepas de cerdo, aguacate y queso de mano. <strong>Ahorras RD$200</strong> en esta oferta limitada.
+                </div>
+                <div class="price-comparison">
+                    <div class="price-option">
+                        <div class="price-option-title"><i class="fas fa-fire"></i> ¡APROVECHA!</div>
+                        <div class="price-option-desc">Oferta válida por tiempo limitado</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="section about" id="tradition">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestra Tradición</h2>
+                <p class="section-subtitle">Más que una arepa, una experiencia venezolana auténtica</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Desde el corazón de Venezuela hasta Punta Cana</h3>
+                    <p>En <strong>EL AREPERO</strong>, respetamos y honramos la centenaria tradición venezolana. Cada arepa es una obra maestra que comienza con maíz blanco seleccionado, remojado, molido y amasado a mano, siguiendo técnicas transmitidas por generaciones.</p>
+                    <p>El alma de nuestro proceso es el <strong>budaré</strong>, la ancestral plancha de hierro que otorga a nuestras arepas su inconfundible corteza dorada y su interior esponjoso. Cada arepa se cocina con paciencia y amor, desarrollando una textura perfectamente balanceada.</p>
+                    <p>Seleccionamos cuidadosamente cada ingrediente, fusionando recetas tradicionales venezolanas con los productos locales más frescos de Punta Cana. Desde aguacates cremosos hasta quesos artesanales, cada componente ha sido elegido para crear una experiencia gastronómica única.</p>
+                    <p>Ubicados estratégicamente cerca de los principales hoteles de Punta Cana, llevamos esta rica herencia culinaria tanto a residentes como a viajeros que buscan sabores auténticos.</p>
+                    <div class="location-cta">
+                        <a href="#location" class="btn btn-secondary">
+                            <i class="fas fa-map-marked-alt"></i> DESCUBRE NUESTRA UBICACIÓN
+                        </a>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="budare-img"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Build Section -->
+    <section class="section build-section" id="build">
+        <div class="container">
+            <div class="build-header">
+                <h2>¡CREA TU AREPA PERFECTA!</h2>
+                <p>Personaliza cada detalle de tu arepa venezolana con nuestros ingredientes premium. Entrega disponible solo en Uvero Alto.</p>
+            </div>
+            <div class="build-wrapper">
+                <div class="build-steps">
+                    <!-- Paso 1: Seleccionar Ingredientes -->
+                    <div class="build-step">
+                        <div class="step-title">
+                            <i class="fas fa-list-check"></i>
+                            <span>1. ELIGE TUS INGREDIENTES</span>
+                            <span class="ingredient-counter" id="ingredientCounter">0/8</span>
+                        </div>
+                        <p>¡Personaliza tu arepa! Selecciona hasta 8 ingredientes de nuestra lista premium. Haz clic en cada uno para añadirlo a tu creación.</p>
+                        <div class="ingredients-grid" id="ingredientsGrid" role="list" aria-label="Lista de ingredientes para personalizar tu arepa">
+                            <!-- Los ingredientes se cargarán con JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Paso 2: Revisar Pedido -->
+                    <div class="build-step">
+                        <div class="step-title">
+                            <i class="fas fa-receipt"></i>
+                            <span>2. REVISA TU PEDIDO</span>
+                        </div>
+                        <div id="orderSummary">
+                            <p style="text-align: center; padding: 30px; color: rgba(255,255,255,0.8); background: rgba(0,0,0,0.2); border-radius: var(--border-radius-md);">
+                                <i class="fas fa-shopping-cart fa-2x" style="margin-bottom: 15px; display: block;"></i>
+                                ¡Comienza a seleccionar ingredientes para ver tu arepa personalizada aquí!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Paso 3: Finalizar Pedido -->
+                    <div class="build-step">
+                        <div class="step-title">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>3. FINALIZAR PEDIDO</span>
+                        </div>
+                        <p>¿Listo para disfrutar de tu creación? Completa el formulario y envíanos tu pedido directamente por WhatsApp.</p>
+                        <button id="checkoutBtn" class="btn btn-cta" style="width: 100%; padding: 20px; font-size: 1.3rem; margin-top: 20px;" disabled>
+                            <i class="fab fa-whatsapp"></i> ¡ENVIAR PEDIDO POR WHATSAPP!
+                        </button>
+                        <div class="delivery-note">
+                            <i class="fas fa-truck"></i> Entrega solo en zona Uvero Alto • Tiempo estimado: 30-45 min
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen del Carrito -->
+                <div class="cart-summary">
+                    <div class="cart-title">
+                        <i class="fas fa-calculator"></i> RESUMEN DE PEDIDO
+                    </div>
+                    <div class="cart-items" id="cartItems">
+                        <div class="cart-item">
+                            <span>Arepa base premium</span>
+                            <span>RD$100</span>
+                        </div>
+                        <div class="cart-item">
+                            <span>Ingredientes adicionales (0)</span>
+                            <span>RD$0</span>
+                        </div>
+                    </div>
+                    <div class="cart-total">
+                        TOTAL A PAGAR: <span id="cartTotal">RD$100</span>
+                    </div>
+                    <div class="cart-actions">
+                        <button id="clearCartBtn" class="btn btn-outline" style="width: 100%; padding: 16px; font-weight: 700;">
+                            <i class="fas fa-trash-alt"></i> LIMPIAR SELECCIÓN
+                        </button>
+                        <div class="delivery-note" style="margin-top: 15px;">
+                            <i class="fas fa-info-circle"></i> Precios finales confirmados al enviar pedido
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section menu" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>NUESTRO MENÚ EXCLUSIVO</h2>
+                <p class="section-subtitle">Arepas artesanales y combos especiales para todos los gustos</p>
+            </div>
+            <div class="menu-intro">
+                <p><strong>¡Elige tu experiencia favorita!</strong> Desde arepas individuales premium hasta combos para compartir en familia. Todas nuestras arepas incluyen la base tradicional y los ingredientes seleccionados.</p>
+            </div>
+            <div class="menu-tabs" role="tablist" aria-label="Categorías del menú">
+                <button class="tab-btn active" data-tab="premium" role="tab" aria-selected="true" aria-controls="menuItems">
+                    <i class="fas fa-crown"></i> AREPAS PREMIUM
+                </button>
+                <button class="tab-btn" data-tab="parejas" role="tab" aria-selected="false" aria-controls="menuItems">
+                    <i class="fas fa-heart"></i> COMBOS PAREJAS
+                </button>
+                <button class="tab-btn" data-tab="familias" role="tab" aria-selected="false" aria-controls="menuItems">
+                    <i class="fas fa-users"></i> COMBOS FAMILIARES
+                </button>
+            </div>
+            <div class="menu-items" id="menuItems" role="tabpanel" aria-labelledby="menu-tab-premium">
+                <!-- Los items del menú se cargarán con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="section location" id="location">
+        <div class="container">
+            <div class="section-title section-title-location">
+                <h2>ENCUÉNTRANOS EN PUNTA CANA</h2>
+                <p class="section-subtitle">El sabor de Venezuela a solo pasos de tu hotel</p>
+            </div>
+            <div class="location-content">
+                <div class="location-text">
+                    <h3>Ubicación privilegiada en el corazón hotelero</h3>
+                    <p>En <strong>EL AREPERO</strong> nos encontramos estratégicamente ubicados en el vibrante distrito hotelero de Punta Cana, convirtiéndonos en el destino perfecto para quienes buscan una experiencia gastronómica auténtica sin alejarse de su alojamiento.</p>
+                    <p>Nuestro acogedor espacio está convenientemente situado a pocos minutos de los principales resorts de lujo y hoteles, ofreciéndote accesibilidad total para disfrutar de nuestras arepas artesanales en cualquier momento del día o la noche.</p>
+                    <div class="location-features">
+                        <div class="location-feature">
+                            <i class="fas fa-walking"></i>
+                            <div>
+                                <strong>A 5-10 minutos caminando</strong> desde la mayoría de hoteles
+                            </div>
+                        </div>
+                        <div class="location-feature">
+                            <i class="fas fa-concierge-bell"></i>
+                            <div>
+                                <strong>Entrega directa a hoteles</strong> disponible para mayor comodidad
+                            </div>
+                        </div>
+                        <div class="location-feature">
+                            <i class="fas fa-umbrella-beach"></i>
+                            <div>
+                                <strong>Cerca de la playa</strong> - perfecto para llevar a la orilla
+                            </div>
+                        </div>
+                        <div class="location-feature">
+                            <i class="fas fa-car"></i>
+                            <div>
+                                <strong>Fácil estacionamiento</strong> disponible para quienes conduzcan
+                            </div>
+                        </div>
+                    </div>
+                    <div class="location-cta">
+                        <a href="https://www.google.com/maps/@18.8100073,-68.583355,7065m/data=!3m1!1e3?entry=ttu&g_ep=EgoyMDI2MDIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn btn-secondary" rel="noopener">
+                            <i class="fas fa-map-marked-alt"></i> ABRIR EN GOOGLE MAPS
+                        </a>
+                    </div>
+                </div>
+                <div class="location-map">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.683296014694!2d-68.5799018!3d18.8070989!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ea8c3073fd56c8f%3A0xafc0538a612d18f3!2sCarr.%20Uvero%20Alto%2C%20Punta%20Cana%2023000!5e0!3m2!1ses!2sdo!4v1699212345678!5m2!1ses!2sdo" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Ubicación de EL AREPERO en Google Maps">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="section cta" id="contact">
+        <div class="container">
+            <div class="cta-content">
+                <h2>¡VIVE LA EXPERIENCIA VENEZOLANA EN PUNTA CANA!</h2>
+                <p>Saborea la auténtica comida callejera venezolana elevada a una experiencia gastronómica artesanal. Perfectamente ubicado cerca de los hoteles de lujo de Punta Cana.</p>
+                <div class="cta-buttons">
+                    <a href="#build" class="btn btn-cta">
+                        <i class="fas fa-play-circle"></i> ¡CREA TU AREPA AHORA!
+                    </a>
+                    <a href="https://wa.me/18296403859" target="_blank" class="btn btn-whatsapp" rel="noopener">
+                        <i class="fab fa-whatsapp"></i> WHATSAPP DIRECTO
+                    </a>
+                </div>
+                <div class="cta-features">
+                    <div class="cta-feature">
+                        <i class="fas fa-qrcode"></i>
+                        <p>Menú Digital QR</p>
+                    </div>
+                    <div class="cta-feature">
+                        <i class="fas fa-clock"></i>
+                        <p>Abierto 24/7</p>
+                    </div>
+                    <div class="cta-feature">
+                        <i class="fas fa-hotel"></i>
+                        <p>Entrega a Hoteles</p>
+                    </div>
+                    <div class="cta-feature">
+                        <i class="fas fa-leaf"></i>
+                        <p>Ingredientes Frescos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Modal -->
+    <div class="order-modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose" aria-label="Cerrar modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title" id="modalTitle">¡COMPLETA TU PEDIDO!</h2>
+            
+            <div class="zone-warning" role="alert">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>¡ATENCIÓN! SOLO ENTREGAS EN ZONA UVERO ALTO</strong>
+            </div>
+            
+            <form id="orderForm" novalidate>
+                <div class="form-group">
+                    <label for="name">
+                        <i class="fas fa-user"></i> Nombre completo *
+                    </label>
+                    <input type="text" id="name" class="form-control" required aria-required="true" placeholder="Tu nombre completo" aria-describedby="nameError">
+                    <div class="error-message" id="nameError" role="alert">Por favor ingresa tu nombre completo</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">
+                        <i class="fas fa-phone"></i> Teléfono (WhatsApp) *
+                    </label>
+                    <input type="tel" id="phone" class="form-control" required aria-required="true" placeholder="Ej: +1 (829) 123-4567" aria-describedby="phoneError">
+                    <div class="error-message" id="phoneError" role="alert">Por favor ingresa un número de WhatsApp válido</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hotel">
+                        <i class="fas fa-hotel"></i> Hotel o dirección en Uvero Alto *
+                    </label>
+                    <input type="text" id="hotel" class="form-control" required aria-required="true" placeholder="Nombre del hotel o dirección exacta" aria-describedby="hotelError">
+                    <div class="error-message" id="hotelError" role="alert">Por favor ingresa tu hotel o dirección en Uvero Alto</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="room">
+                        <i class="fas fa-door-open"></i> Número de habitación (opcional)
+                    </label>
+                    <input type="text" id="room" class="form-control" placeholder="Ej: Habitación 305, Apartamento 12">
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">
+                        <i class="fas fa-sticky-note"></i> Notas adicionales (opcional)
+                    </label>
+                    <textarea id="notes" class="form-control" rows="3" placeholder="Ej: Prefiero que me llamen al llegar, instrucciones especiales, alergias, etc."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fab fa-whatsapp"></i> ENVIAR PEDIDO POR WHATSAPP
+                </button>
+            </form>
+            
+            <div class="success-message" id="successMessage" role="alert" aria-live="polite">
+                <i class="fas fa-check-circle"></i> ¡PEDIDO ENVIADO EXITOSAMENTE!
+                <p style="margin-top: 10px; font-size: 1rem;">Revisa tu WhatsApp para confirmar los detalles con nuestro equipo.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="img/arreglo-plano-aguacate-arepas_23-2148716373.webp" alt="EL AREPERO - Auténticas Arepas Venezolanas" class="footer-logo-img">
+                        <div class="footer-logo-text">
+                            <div class="footer-logo-main">EL AREPERO</div>
+                            <div class="footer-logo-sub">Auténticas Arepas Venezolanas</div>
+                        </div>
+                    </div>
+                    <p class="footer-phrase">Desde el budaré a tu mesa - Las 24 horas, los 7 días de la semana</p>
+                    <div class="footer-social">
+                        <h4>SÍGUENOS</h4>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon instagram" aria-label="Instagram" rel="noopener">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-icon facebook" aria-label="Facebook" rel="noopener">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-icon tripadvisor" aria-label="TripAdvisor" rel="noopener">
+                                <i class="fab fa-tripadvisor"></i>
+                            </a>
+                            <a href="https://wa.me/18296403859" target="_blank" class="social-icon whatsapp" aria-label="WhatsApp" rel="noopener">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>ENLACES RÁPIDOS</h4>
+                    <ul>
+                        <li><a href="#home">Inicio</a></li>
+                        <li><a href="#tradition">Nuestra Tradición</a></li>
+                        <li><a href="#menu">Menú Premium</a></li>
+                        <li><a href="#build">Arma tu Arepa</a></li>
+                        <li><a href="#location">Ubicación</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>CONTÁCTANOS</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Barceló, Punta Cana<br>República Dominicana</p>
+                    <p><i class="fas fa-phone"></i> <strong>+1 (829) 640-3859</strong></p>
+                    <p><i class="fas fa-clock"></i> <strong>24/7</strong> - Siempre abierto</p>
+                    <p><i class="fas fa-envelope"></i> contacto@elarepero.com</p>
+                    <div class="ceo-section">
+                        <div class="ceo-title">Creador y CEO:</div>
+                        <div class="ceo-name">Troy Master</div>
+                        <div class="ceo-company">CEO de Multizona</div>
+                    </div>
+                    <div class="footer-cta">
+                        <a href="https://www.google.com/maps/@18.8100073,-68.583355,7065m/data=!3m1!1e3?entry=ttu&g_ep=EgoyMDI2MDIwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn btn-primary" rel="noopener">
+                            <i class="fas fa-map-marker-alt"></i> CÓMO LLEGAR
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; <span id="currentYear">2024</span> EL AREPERO | Arepas Venezolanas Artesanales en Punta Cana. Creado por <strong>Troy Master</strong> - CEO de Multizona. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // ========================================
+    // CONFIGURACIÓN Y VARIABLES
+    // ========================================
+    const CONFIG = {
+        whatsappNumber: '18296403859',
+        maxIngredients: 8,
+        basePrice: 100,
+        ingredientPrice: 60,
+        currency: 'RD$'
+    };
+
+    // ========================================
+    // DATOS DE INGREDIENTES
+    // ========================================
+    const INGREDIENTS = [
+        { name: "Carne Mechada", icon: "🥩", price: CONFIG.ingredientPrice, category: "carne" },
+        { name: "Pollo Desmechado", icon: "🍗", price: CONFIG.ingredientPrice, category: "carne" },
+        { name: "Cerdo Asado", icon: "🐖", price: 70, category: "carne" },
+        { name: "Queso Amarillo", icon: "🧀", price: CONFIG.ingredientPrice, category: "queso" },
+        { name: "Queso de Mano", icon: "🧀", price: 70, category: "queso" },
+        { name: "Queso Guayanés", icon: "🧀", price: 80, category: "queso" },
+        { name: "Aguacate", icon: "🥑", price: CONFIG.ingredientPrice, category: "vegetal" },
+        { name: "Caraotas Negras", icon: "🫘", price: 50, category: "vegetal" },
+        { name: "Plátano Maduro", icon: "🍌", price: 50, category: "vegetal" },
+        { name: "Huevo Perico", icon: "🍳", price: CONFIG.ingredientPrice, category: "proteina" },
+        { name: "Jamón", icon: "🥓", price: CONFIG.ingredientPrice, category: "carne" },
+        { name: "Tocino", icon: "🥓", price: 70, category: "carne" },
+        { name: "Chorizo", icon: "🌭", price: 70, category: "carne" },
+        { name: "Cebolla Caramelizada", icon: "🧅", price: 40, category: "vegetal" },
+        { name: "Pimiento", icon: "🫑", price: 40, category: "vegetal" },
+        { name: "Tomate", icon: "🍅", price: 40, category: "vegetal" },
+        { name: "Lechuga", icon: "🥬", price: 30, category: "vegetal" },
+        { name: "Guasacaca", icon: "🥑", price: 40, category: "salsa" },
+        { name: "Mayonesa Casera", icon: "🥄", price: 30, category: "salsa" },
+        { name: "Salsa de Ajo", icon: "🧄", price: 40, category: "salsa" }
+    ];
+
+    // ========================================
+    // DATOS DEL MENÚ - SOLO AREPAS Y REFRESCOS
+    // ========================================
+    const MENU_DATA = {
+        premium: [
+            {
+                id: 'premium-1',
+                name: "La Estrella",
+                nameEs: "La combinación más popular",
+                basePrice: CONFIG.basePrice,
+                ingredients: [
+                    { name: "Cerdo Asado", price: 70 },
+                    { name: "Queso de Mano", price: 70 },
+                    { name: "Aguacate", price: CONFIG.ingredientPrice },
+                    { name: "Plátano Maduro", price: 50 },
+                    { name: "Cebolla Caramelizada", price: 40 },
+                    { name: "Guasacaca", price: 40 }
+                ],
+                category: "premium",
+                tag: "¡LA MÁS VENDIDA!",
+                description: "Nuestra arepa premium con los ingredientes más solicitados",
+                image: "img/Arepa-Estrella.png"
+            },
+            {
+                id: 'premium-2',
+                name: "Reina Pepiada",
+                nameEs: "El clásico venezolano",
+                basePrice: CONFIG.basePrice,
+                ingredients: [
+                    { name: "Pollo Desmechado", price: CONFIG.ingredientPrice },
+                    { name: "Aguacate", price: CONFIG.ingredientPrice },
+                    { name: "Mayonesa Casera", price: 30 },
+                    { name: "Cebolla Caramelizada", price: 40 }
+                ],
+                category: "premium",
+                tag: "Clásica",
+                description: "La combinación tradicional más amada de Venezuela",
+                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 'premium-3',
+                name: "Pabellón Criollo",
+                nameEs: "Sabores tradicionales",
+                basePrice: CONFIG.basePrice,
+                ingredients: [
+                    { name: "Carne Mechada", price: CONFIG.ingredientPrice },
+                    { name: "Caraotas Negras", price: 50 },
+                    { name: "Plátano Maduro", price: 50 },
+                    { name: "Queso Amarillo", price: CONFIG.ingredientPrice }
+                ],
+                category: "premium",
+                tag: "Tradicional",
+                description: "Los sabores emblemáticos de la cocina venezolana",
+                image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 'premium-4',
+                name: "Pelúa",
+                nameEs: "Carne y queso dorado",
+                basePrice: CONFIG.basePrice,
+                ingredients: [
+                    { name: "Carne Mechada", price: CONFIG.ingredientPrice },
+                    { name: "Queso Amarillo", price: CONFIG.ingredientPrice },
+                    { name: "Cebolla Caramelizada", price: 40 },
+                    { name: "Salsa de Ajo", price: 40 }
+                ],
+                category: "premium",
+                tag: "Sabrosa",
+                description: "Carne y queso en perfecta armonía con toque de ajo",
+                image: "https://images.unsplash.com/photo-1565299507177-b0ac66763828?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 'premium-5',
+                name: "Sifrina",
+                nameEs: "Elegancia y sabor",
+                basePrice: CONFIG.basePrice,
+                ingredients: [
+                    { name: "Pollo Desmechado", price: CONFIG.ingredientPrice },
+                    { name: "Aguacate", price: CONFIG.ingredientPrice },
+                    { name: "Queso de Mano", price: 70 },
+                    { name: "Mayonesa Casera", price: 30 }
+                ],
+                category: "premium",
+                tag: "Elegante",
+                description: "Reina Pepiada elevada con queso premium",
+                image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 'premium-6',
+                name: "Llanera",
+                nameEs: "Sabor completo",
+                basePrice: CONFIG.basePrice,
+                ingredients: [
+                    { name: "Carne Mechada", price: CONFIG.ingredientPrice },
+                    { name: "Aguacate", price: CONFIG.ingredientPrice },
+                    { name: "Queso Amarillo", price: CONFIG.ingredientPrice },
+                    { name: "Tomate", price: 40 },
+                    { name: "Lechuga", price: 30 }
+                ],
+                category: "premium",
+                tag: "Completa",
+                description: "Sabores llaneros en cada bocado balanceado",
+                image: "https://images.unsplash.com/photo-1563379091339-03246963d9d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            }
+        ],
+        
+        // 🍽️ COMBINACIONES PARA PAREJAS - SOLO AREPAS Y REFRESCOS
+        parejas: [
+            {
+                id: 'parejas-1',
+                name: "Combo Romántico",
+                nameEs: "Cena para dos",
+                basePrice: 200, // 2 refrescos
+                ingredients: [
+                    { name: "2 Arepas La Estrella", price: 660 },
+                    { name: "2 Refrescos Grandes", price: 200 }
+                ],
+                category: "parejas",
+                tag: "❤️ PARA DOS",
+                description: "La cena perfecta para una velada romántica",
+                image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                totalValue: 860,
+                discount: 60
+            },
+            {
+                id: 'parejas-2',
+                name: "Combo Dúo Clásico",
+                nameEs: "Sabores tradicionales",
+                basePrice: 200, // 2 refrescos
+                ingredients: [
+                    { name: "Reina Pepiada + Pabellón", price: 560 },
+                    { name: "2 Refrescos Grandes", price: 200 }
+                ],
+                category: "parejas",
+                tag: "🔥 POPULAR",
+                description: "Dos arepas clásicas con refrescos para compartir",
+                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                totalValue: 760,
+                discount: 60
+            },
+            {
+                id: 'parejas-3',
+                name: "Combo Aventura",
+                nameEs: "Variedad premium",
+                basePrice: 200, // 2 refrescos
+                ingredients: [
+                    { name: "La Estrella + Pelúa", price: 680 },
+                    { name: "2 Refrescos Grandes", price: 200 }
+                ],
+                category: "parejas",
+                tag: "🌟 EXCLUSIVO",
+                description: "Prueba dos de nuestras mejores combinaciones",
+                image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                totalValue: 880,
+                discount: 80
+            }
+        ],
+        
+        // 👨‍👩‍👧‍👦 COMBINACIONES PARA FAMILIAS - SOLO AREPAS Y REFRESCOS
+        familias: [
+            {
+                id: 'familias-1',
+                name: "Combo Familiar Pequeño",
+                nameEs: "Ideal para 3 personas",
+                basePrice: 300, // 3 refrescos
+                ingredients: [
+                    { name: "3 Arepas variadas", price: 840 },
+                    { name: "3 Refrescos Grandes", price: 300 }
+                ],
+                category: "familias",
+                tag: "👨‍👩‍👧 PARA 3 PERSONAS",
+                description: "Ideal para una familia pequeña o grupo de amigos",
+                image: "https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                totalValue: 1140,
+                discount: 140
+            },
+            {
+                id: 'familias-2',
+                name: "Combo Familiar Mediano",
+                nameEs: "Perfecto para 4 personas",
+                basePrice: 400, // 4 refrescos
+                ingredients: [
+                    { name: "4 Arepas variadas", price: 1120 },
+                    { name: "4 Refrescos Grandes", price: 400 }
+                ],
+                category: "familias",
+                tag: "👨‍👩‍👧‍👦 PARA 4 PERSONAS",
+                description: "Perfecto para una cena familiar completa",
+                image: "https://images.unsplash.com/photo-1563379091339-03246963d9d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                totalValue: 1520,
+                discount: 120
+            },
+            {
+                id: 'familias-3',
+                name: "Combo Familiar Grande",
+                nameEs: "Para 6 personas o más",
+                basePrice: 600, // 6 refrescos
+                ingredients: [
+                    { name: "6 Arepas variadas", price: 1680 },
+                    { name: "6 Refrescos Grandes", price: 600 }
+                ],
+                category: "familias",
+                tag: "👨‍👩‍👧‍👦‍👦 PARA 6 PERSONAS",
+                description: "Nuestro combo más completo para reuniones familiares",
+                image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                totalValue: 2280,
+                discount: 280
+            }
+        ]
+    };
+
+    // ========================================
+    // CACHÉ DE ELEMENTOS DOM
+    // ========================================
+    const DOM = {
+        header: document.getElementById('header'),
+        scrollProgress: document.getElementById('scrollProgress'),
+        menuToggle: document.getElementById('menuToggle'),
+        menuClose: document.getElementById('menuClose'),
+        mobileMenu: document.getElementById('mobileMenu'),
+        overlay: document.getElementById('overlay'),
+        ingredientsGrid: document.getElementById('ingredientsGrid'),
+        ingredientCounter: document.getElementById('ingredientCounter'),
+        cartItems: document.getElementById('cartItems'),
+        cartTotal: document.getElementById('cartTotal'),
+        orderSummary: document.getElementById('orderSummary'),
+        checkoutBtn: document.getElementById('checkoutBtn'),
+        clearCartBtn: document.getElementById('clearCartBtn'),
+        menuItems: document.getElementById('menuItems'),
+        tabBtns: document.querySelectorAll('.tab-btn'),
+        orderModal: document.getElementById('orderModal'),
+        modalClose: document.getElementById('modalClose'),
+        orderForm: document.getElementById('orderForm'),
+        submitBtn: document.getElementById('submitBtn'),
+        successMessage: document.getElementById('successMessage'),
+        currentYear: document.getElementById('currentYear')
+    };
+
+    // ========================================
+    // ESTADO DE LA APLICACIÓN
+    // ========================================
+    let selectedIngredients = [];
+    let currentTab = 'premium';
+
+    // ========================================
+    // FUNCIONES UTILITARIAS
+    // ========================================
+    const Utils = {
+        formatPrice(price) {
+            return `${CONFIG.currency}${price}`;
+        },
+        
+        debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        },
+        
+        throttle(func, limit) {
+            let inThrottle;
+            return function() {
+                const args = arguments;
+                const context = this;
+                if (!inThrottle) {
+                    func.apply(context, args);
+                    inThrottle = true;
+                    setTimeout(() => inThrottle = false, limit);
+                }
+            };
+        }
+    };
+
+    // ========================================
+    // FUNCIONES DE NOTIFICACIÓN
+    // ========================================
+    const Notification = {
+        show(message, type = 'success') {
+            let toast = document.getElementById('customToast');
+            
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'customToast';
+                toast.style.cssText = `
+                    position: fixed;
+                    bottom: 30px;
+                    left: 50%;
+                    transform: translateX(-50%) translateY(100px);
+                    background: ${type === 'error' ? 'linear-gradient(135deg, #dc3545, #c82333)' : 'linear-gradient(135deg, var(--color-primary), #2d4b3a)'};
+                    color: white;
+                    padding: 15px 30px;
+                    border-radius: 50px;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                    z-index: 3000;
+                    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    font-weight: 600;
+                    font-size: 1rem;
+                    font-family: 'Montserrat', sans-serif;
+                    max-width: 90%;
+                    text-align: center;
+                    white-space: nowrap;
+                `;
+                document.body.appendChild(toast);
+            }
+            
+            const icon = type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle';
+            toast.innerHTML = `<i class="fas ${icon}"></i> ${message}`;
+            toast.style.transform = 'translateX(-50%) translateY(0)';
+            
+            setTimeout(() => {
+                toast.style.transform = 'translateX(-50%) translateY(100px)';
+            }, 3000);
+        }
+    };
+
+    // ========================================
+    // FUNCIONES DEL CARRITO
+    // ========================================
+    const Cart = {
+        calculateTotal() {
+            return CONFIG.basePrice + selectedIngredients.reduce((sum, index) => sum + INGREDIENTS[index].price, 0);
+        },
+        
+        update() {
+            if (!DOM.cartItems || !DOM.cartTotal || !DOM.checkoutBtn || !DOM.orderSummary || !DOM.ingredientCounter) return;
+            
+            const total = this.calculateTotal();
+            const ingredientsCount = selectedIngredients.length;
+            
+            // Actualizar contador de ingredientes
+            DOM.ingredientCounter.textContent = `${ingredientsCount}/${CONFIG.maxIngredients}`;
+            
+            // Actualizar items del carrito
+            if (selectedIngredients.length > 0) {
+                DOM.cartItems.innerHTML = `
+                    <div class="cart-item">
+                        <span>Arepa base premium</span>
+                        <span>${Utils.formatPrice(CONFIG.basePrice)}</span>
+                    </div>
+                    ${selectedIngredients.map(index => `
+                        <div class="cart-item">
+                            <span>${INGREDIENTS[index].name}</span>
+                            <span>${Utils.formatPrice(INGREDIENTS[index].price)}</span>
+                        </div>
+                    `).join('')}
+                    <div class="cart-item">
+                        <span><strong>Ingredientes (${selectedIngredients.length})</strong></span>
+                        <span><strong>${Utils.formatPrice(total - CONFIG.basePrice)}</strong></span>
+                    </div>
+                `;
+                
+                DOM.orderSummary.innerHTML = `
+                    <div style="background: rgba(255,255,255,0.15); padding: 20px; border-radius: var(--border-radius-md);">
+                        <h4 style="color: var(--color-accent); margin-bottom: 15px; text-align: center;">TU AREPA PERSONALIZADA</h4>
+                        <ul style="text-align: left; line-height: 1.8; margin-bottom: 20px;">
+                            ${selectedIngredients.map(i => `<li>• ${INGREDIENTS[i].name} (${Utils.formatPrice(INGREDIENTS[i].price)})</li>`).join('')}
+                        </ul>
+                        <div style="margin-top: 15px; padding-top: 15px; border-top: 2px solid var(--color-accent); text-align: center;">
+                            <strong style="font-size: 1.5rem; color: var(--color-accent);">Total: ${Utils.formatPrice(total)}</strong>
+                        </div>
+                    </div>
+                `;
+            } else {
+                DOM.cartItems.innerHTML = `
+                    <div class="cart-item">
+                        <span>Arepa base premium</span>
+                        <span>${Utils.formatPrice(CONFIG.basePrice)}</span>
+                    </div>
+                    <div class="cart-item">
+                        <span>Ingredientes adicionales (0)</span>
+                        <span>${Utils.formatPrice(0)}</span>
+                    </div>
+                `;
+                
+                DOM.orderSummary.innerHTML = `
+                    <p style="text-align: center; padding: 30px; color: rgba(255,255,255,0.8); background: rgba(0,0,0,0.2); border-radius: var(--border-radius-md);">
+                        <i class="fas fa-shopping-cart fa-2x" style="margin-bottom: 15px; display: block;"></i>
+                        ¡Comienza a seleccionar ingredientes para ver tu arepa personalizada aquí!
+                    </p>
+                `;
+            }
+            
+            DOM.cartTotal.textContent = Utils.formatPrice(total);
+            DOM.checkoutBtn.disabled = selectedIngredients.length === 0;
+            
+            // Actualizar contador visualmente
+            if (ingredientsCount > 0) {
+                DOM.ingredientCounter.style.background = 'var(--gradient-secondary)';
+            } else {
+                DOM.ingredientCounter.style.background = 'var(--gradient-accent)';
+            }
+        },
+        
+        clear() {
+            selectedIngredients = [];
+            document.querySelectorAll('.ingredient-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            this.update();
+            Notification.show('Selección limpiada - ¡Comienza de nuevo!');
+        }
+    };
+
+    // ========================================
+    // FUNCIONES DE RENDERIZADO
+    // ========================================
+    const Render = {
+        ingredients() {
+            if (!DOM.ingredientsGrid) return;
+            
+            DOM.ingredientsGrid.innerHTML = '';
+            INGREDIENTS.forEach((ingredient, index) => {
+                const ingredientCard = document.createElement('button');
+                ingredientCard.className = 'ingredient-card';
+                ingredientCard.setAttribute('data-index', index);
+                ingredientCard.setAttribute('aria-label', `Seleccionar ${ingredient.name} por ${Utils.formatPrice(ingredient.price)}`);
+                ingredientCard.setAttribute('role', 'option');
+                ingredientCard.setAttribute('aria-selected', 'false');
+                ingredientCard.innerHTML = `
+                    <div class="ingredient-icon">${ingredient.icon}</div>
+                    <div class="ingredient-name">${ingredient.name}</div>
+                    <div class="ingredient-price">${Utils.formatPrice(ingredient.price)}</div>
+                `;
+                
+                ingredientCard.addEventListener('click', () => this.toggleIngredient(index));
+                DOM.ingredientsGrid.appendChild(ingredientCard);
+            });
+        },
+        
+        toggleIngredient(index) {
+            const ingredientCard = document.querySelector(`.ingredient-card[data-index="${index}"]`);
+            
+            if (selectedIngredients.includes(index)) {
+                selectedIngredients = selectedIngredients.filter(i => i !== index);
+                ingredientCard.classList.remove('selected');
+                ingredientCard.setAttribute('aria-selected', 'false');
+                Notification.show(`${INGREDIENTS[index].name} eliminado`);
+            } else {
+                if (selectedIngredients.length >= CONFIG.maxIngredients) {
+                    Notification.show(`¡Máximo de ingredientes alcanzado! (${CONFIG.maxIngredients})`, 'error');
+                    return;
+                }
+                selectedIngredients.push(index);
+                ingredientCard.classList.add('selected');
+                ingredientCard.setAttribute('aria-selected', 'true');
+                Notification.show(`${INGREDIENTS[index].name} añadido`);
+            }
+            
+            Cart.update();
+        },
+        
+        menuItems(tab = 'premium') {
+            if (!DOM.menuItems) return;
+            
+            const items = MENU_DATA[tab];
+            if (!items) return;
+            
+            DOM.menuItems.innerHTML = '';
+            currentTab = tab;
+            
+            items.forEach((item, index) => {
+                let totalPrice;
+                let isCombo = tab === 'parejas' || tab === 'familias';
+                
+                if (isCombo) {
+                    totalPrice = item.basePrice + (item.ingredients?.reduce((sum, ing) => sum + ing.price, 0) || 0);
+                } else {
+                    totalPrice = item.basePrice + (item.ingredients?.reduce((sum, ing) => sum + ing.price, 0) || 0);
+                }
+                
+                const menuItem = document.createElement('article');
+                menuItem.className = 'menu-item fade-in';
+                menuItem.setAttribute('data-category', item.category);
+                
+                // Añadir badge para combos
+                const comboBadge = isCombo ? `<div class="combo-badge">COMBO</div>` : '';
+                
+                menuItem.innerHTML = `
+                    <div class="menu-item-image">
+                        <img src="${item.image}" alt="${item.name}" class="menu-item-img" 
+                             loading="lazy" width="600" height="400">
+                        ${comboBadge}
+                        ${item.tag ? `<div class="menu-item-tag">${item.tag}</div>` : ''}
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <div>
+                                <h3 class="menu-item-name">${item.name}</h3>
+                                <div class="menu-item-name-es">${item.nameEs}</div>
+                            </div>
+                            <div class="menu-item-price">${Utils.formatPrice(totalPrice)}</div>
+                        </div>
+                        <p class="menu-item-ingredients">${item.description}</p>
+                        <div class="price-breakdown">
+                            <div class="price-row">
+                                <span>${isCombo ? 'Combo base:' : 'Arepa base:'}</span>
+                                <span>${Utils.formatPrice(item.basePrice)}</span>
+                            </div>
+                            ${item.ingredients ? item.ingredients.map(ing => `
+                            <div class="price-row">
+                                <span>${ing.name}:</span>
+                                <span>${Utils.formatPrice(ing.price)}</span>
+                            </div>
+                            `).join('') : ''}
+                            <div class="price-row price-total">
+                                <span><strong>TOTAL:</strong></span>
+                                <span><strong>${Utils.formatPrice(totalPrice)}</strong></span>
+                            </div>
+                            ${item.totalValue && item.discount ? `
+                            <div style="background: rgba(212, 175, 55, 0.2); padding: 12px; border-radius: 10px; margin-top: 12px; font-size: 0.95rem; text-align: center;">
+                                <i class="fas fa-gift" style="color: var(--color-accent);"></i>
+                                <strong>¡Ahorras ${Utils.formatPrice(item.discount)}!</strong>
+                                <br><span style="font-size: 0.85rem; color: var(--color-medium);">Valor real: ${Utils.formatPrice(item.totalValue)}</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                        <div class="menu-item-actions">
+                            <button class="btn btn-whatsapp" onclick="orderItem(${index}, '${tab}')" 
+                                    aria-label="Pedir ${item.name} por WhatsApp">
+                                <i class="fab fa-whatsapp"></i> PEDIR ${isCombo ? 'COMBO' : 'AREPA'}
+                            </button>
+                            <p class="delivery-note">
+                                <i class="fas fa-truck"></i> Solo entregas en zona Uvero Alto
+                            </p>
+                        </div>
+                    </div>
+                `;
+                DOM.menuItems.appendChild(menuItem);
+            });
+        }
+    };
+
+    // ========================================
+    // FUNCIONES DE WHATSAPP
+    // ========================================
+    const WhatsApp = {
+        generateMenuMessage(index, tab = 'premium') {
+            const item = MENU_DATA[tab][index];
+            let totalPrice;
+            let isCombo = tab === 'parejas' || tab === 'familias';
+            
+            if (isCombo) {
+                totalPrice = item.basePrice + (item.ingredients?.reduce((sum, ing) => sum + ing.price, 0) || 0);
+            } else {
+                totalPrice = item.basePrice + (item.ingredients?.reduce((sum, ing) => sum + ing.price, 0) || 0);
+            }
+            
+            let message = `¡HOLA EL AREPERO! 👋\n\n`;
+            message += `Quisiera hacer un pedido:\n\n`;
+            
+            if (isCombo) {
+                message += `*PEDIDO DE COMBO ${tab.toUpperCase()}*\n\n`;
+                message += `*Combo:* ${item.name}\n`;
+                message += `*Descripción:* ${item.description}\n\n`;
+                message += `*Incluye:*\n`;
+                message += `• ${item.ingredients[0].name} (${Utils.formatPrice(item.ingredients[0].price)})\n`;
+                message += `• ${item.ingredients[1].name} (${Utils.formatPrice(item.ingredients[1].price)})\n`;
+                
+                if (item.totalValue && item.discount) {
+                    message += `\n*¡OFERTA ESPECIAL!* 🎁\n`;
+                    message += `Valor real: ${Utils.formatPrice(item.totalValue)}\n`;
+                    message += `Descuento: ${Utils.formatPrice(item.discount)}\n`;
+                }
+            } else {
+                message += `*PEDIDO DE AREPA PREMIUM*\n\n`;
+                message += `*Arepa:* ${item.name}\n`;
+                message += `*Descripción:* ${item.description}\n\n`;
+                message += `*Ingredientes:*\n`;
+                message += `• Arepa base premium (${Utils.formatPrice(item.basePrice)})\n`;
+                item.ingredients.forEach(ing => {
+                    message += `• ${ing.name} (${Utils.formatPrice(ing.price)})\n`;
+                });
+            }
+            
+            message += `\n*💰 Total: ${Utils.formatPrice(totalPrice)}*\n`;
+            message += `\n*📍 Zona de entrega: Uvero Alto*\n`;
+            message += `\nPor favor confirmen disponibilidad y tiempo de entrega. ¡Gracias! 🙏`;
+            
+            return message;
+        },
+        
+        generateCustomMessage(formData) {
+            const total = Cart.calculateTotal();
+            
+            let message = `¡HOLA EL AREPERO! 👋\n\n`;
+            message += `Quisiera hacer un pedido personalizado:\n\n`;
+            message += `*PEDIDO DE AREPA PERSONALIZADA*\n\n`;
+            message += `*👤 Nombre:* ${formData.name}\n`;
+            message += `*📞 Teléfono:* ${formData.phone}\n`;
+            message += `*📍 Ubicación:* ${formData.hotel}\n`;
+            
+            if (formData.room) {
+                message += `*🚪 Habitación/Apartamento:* ${formData.room}\n`;
+            }
+            
+            message += `\n*🥙 MI AREPA PERSONALIZADA:*\n`;
+            message += `• Arepa base premium (${Utils.formatPrice(CONFIG.basePrice)})\n`;
+            
+            if (selectedIngredients.length > 0) {
+                selectedIngredients.forEach(index => {
+                    const ing = INGREDIENTS[index];
+                    message += `• ${ing.name} (${Utils.formatPrice(ing.price)})\n`;
+                });
+            } else {
+                message += `• (Sin ingredientes adicionales seleccionados)\n`;
+            }
+            
+            message += `\n*💰 Total: ${Utils.formatPrice(total)}*\n`;
+            
+            if (formData.notes) {
+                message += `\n*📝 Notas adicionales:* ${formData.notes}\n`;
+            }
+            
+            message += `\n*📍 Zona de entrega: Uvero Alto*\n`;
+            message += `\n¡Gracias! Espero mi pedido. 🙏`;
+            
+            return message;
+        },
+        
+        sendMessage(message) {
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodedMessage}`;
+            window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+        }
+    };
+
+    // ========================================
+    // FUNCIONES DEL FORMULARIO
+    // ========================================
+    const Form = {
+        validate() {
+            let isValid = true;
+            
+            // Validar nombre
+            const name = document.getElementById('name');
+            const nameError = document.getElementById('nameError');
+            if (name && nameError) {
+                if (name.value.trim().length < 2) {
+                    nameError.style.display = 'block';
+                    name.classList.add('error');
+                    isValid = false;
+                } else {
+                    nameError.style.display = 'none';
+                    name.classList.remove('error');
+                }
+            }
+            
+            // Validar teléfono
+            const phone = document.getElementById('phone');
+            const phoneError = document.getElementById('phoneError');
+            if (phone && phoneError) {
+                const phoneRegex = /^\+?[\d\s\-\(\)]{10,}$/;
+                if (!phoneRegex.test(phone.value.trim())) {
+                    phoneError.style.display = 'block';
+                    phone.classList.add('error');
+                    isValid = false;
+                } else {
+                    phoneError.style.display = 'none';
+                    phone.classList.remove('error');
+                }
+            }
+            
+            // Validar hotel/dirección
+            const hotel = document.getElementById('hotel');
+            const hotelError = document.getElementById('hotelError');
+            if (hotel && hotelError) {
+                if (hotel.value.trim().length < 5) {
+                    hotelError.style.display = 'block';
+                    hotel.classList.add('error');
+                    isValid = false;
+                } else {
+                    hotelError.style.display = 'none';
+                    hotel.classList.remove('error');
+                }
+            }
+            
+            return isValid;
+        },
+        
+        getData() {
+            return {
+                name: document.getElementById('name')?.value.trim() || '',
+                phone: document.getElementById('phone')?.value.trim() || '',
+                hotel: document.getElementById('hotel')?.value.trim() || '',
+                room: document.getElementById('room')?.value.trim() || '',
+                notes: document.getElementById('notes')?.value.trim() || ''
+            };
+        },
+        
+        reset() {
+            if (DOM.orderForm) {
+                DOM.orderForm.reset();
+                document.querySelectorAll('.error-message').forEach(el => {
+                    el.style.display = 'none';
+                });
+                document.querySelectorAll('.form-control').forEach(el => {
+                    el.classList.remove('error');
+                });
+                if (DOM.successMessage) {
+                    DOM.successMessage.style.display = 'none';
+                }
+            }
+        },
+        
+        submit() {
+            if (!this.validate()) return false;
+            
+            const formData = this.getData();
+            const message = WhatsApp.generateCustomMessage(formData);
+            
+            if (DOM.submitBtn) {
+                DOM.submitBtn.disabled = true;
+                DOM.submitBtn.innerHTML = '<span class="loading"></span> ENVIANDO...';
+            }
+            
+            // Simular delay de envío
+            setTimeout(() => {
+                WhatsApp.sendMessage(message);
+                
+                if (DOM.successMessage) {
+                    DOM.successMessage.style.display = 'block';
+                }
+                if (DOM.submitBtn) {
+                    DOM.submitBtn.innerHTML = '<i class="fas fa-check"></i> ¡ENVIADO!';
+                }
+                
+                // Resetear después de 3 segundos
+                setTimeout(() => {
+                    Modal.close();
+                    this.reset();
+                    Cart.clear();
+                    
+                    if (DOM.submitBtn) {
+                        DOM.submitBtn.disabled = false;
+                        DOM.submitBtn.innerHTML = '<i class="fab fa-whatsapp"></i> ENVIAR PEDIDO POR WHATSAPP';
+                    }
+                    
+                    Notification.show('¡Pedido enviado! Revisa WhatsApp para confirmar.');
+                }, 3000);
+            }, 1500);
+            
+            return true;
+        }
+    };
+
+    // ========================================
+    // FUNCIONES DEL MODAL
+    // ========================================
+    const Modal = {
+        open() {
+            if (DOM.orderModal) {
+                DOM.orderModal.style.display = 'flex';
+                DOM.orderModal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                
+                // Enfocar el primer campo del formulario
+                setTimeout(() => {
+                    const firstInput = document.getElementById('name');
+                    if (firstInput) firstInput.focus();
+                }, 100);
+            }
+        },
+        
+        close() {
+            if (DOM.orderModal) {
+                DOM.orderModal.style.display = 'none';
+                DOM.orderModal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = 'auto';
+                Form.reset();
+            }
+        }
+    };
+
+    // ========================================
+    // FUNCIONES DE NAVEGACIÓN
+    // ========================================
+    const Navigation = {
+        initMobileMenu() {
+            if (!DOM.menuToggle || !DOM.menuClose || !DOM.mobileMenu || !DOM.overlay) return;
+            
+            const toggleMenu = (open) => {
+                if (open) {
+                    DOM.mobileMenu.classList.add('active');
+                    DOM.overlay.classList.add('active');
+                    DOM.menuToggle.setAttribute('aria-expanded', 'true');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    DOM.mobileMenu.classList.remove('active');
+                    DOM.overlay.classList.remove('active');
+                    DOM.menuToggle.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = 'auto';
+                }
+            };
+            
+            DOM.menuToggle.addEventListener('click', () => toggleMenu(true));
+            DOM.menuClose.addEventListener('click', () => toggleMenu(false));
+            DOM.overlay.addEventListener('click', () => toggleMenu(false));
+            
+            // Cerrar menú al hacer clic en enlaces
+            document.querySelectorAll('.mobile-menu-links a').forEach(link => {
+                link.addEventListener('click', () => toggleMenu(false));
+            });
+            
+            // Cerrar menú con ESC
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && DOM.mobileMenu.classList.contains('active')) {
+                    toggleMenu(false);
+                }
+            });
+        },
+        
+        initScroll() {
+            // Efecto de header al hacer scroll
+            const handleScroll = Utils.throttle(() => {
+                if (window.scrollY > 100 && DOM.header) {
+                    DOM.header.classList.add('scrolled');
+                } else if (DOM.header) {
+                    DOM.header.classList.remove('scrolled');
+                }
+                
+                // Actualizar progreso de scroll
+                if (DOM.scrollProgress) {
+                    const scrollTop = document.documentElement.scrollTop;
+                    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    const scrolled = (scrollTop / scrollHeight) * 100;
+                    DOM.scrollProgress.style.width = scrolled + '%';
+                }
+            }, 100);
+            
+            window.addEventListener('scroll', handleScroll);
+            
+            // Scroll suave para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerHeight = DOM.header?.offsetHeight || 100;
+                        const targetPosition = targetElement.offsetTop - headerHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Actualizar URL sin recargar
+                        history.pushState(null, null, targetId);
+                        
+                        // Actualizar navegación activa
+                        this.updateActiveNav();
+                    }
+                });
+            });
+        },
+        
+        initTabs() {
+            if (!DOM.tabBtns.length) return;
+            
+            DOM.tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Actualizar estado de tabs
+                    DOM.tabBtns.forEach(b => {
+                        b.classList.remove('active');
+                        b.setAttribute('aria-selected', 'false');
+                    });
+                    
+                    btn.classList.add('active');
+                    btn.setAttribute('aria-selected', 'true');
+                    
+                    // Renderizar items del tab seleccionado
+                    const tab = btn.getAttribute('data-tab');
+                    Render.menuItems(tab);
+                    
+                    // Actualizar aria-labelledby del contenedor
+                    if (DOM.menuItems) {
+                        DOM.menuItems.setAttribute('aria-labelledby', `menu-tab-${tab}`);
+                    }
+                });
+            });
+        }
+    };
+
+    // ========================================
+    // FUNCIONES GLOBALES (para onclick)
+    // ========================================
+    function orderItem(index, tab = 'premium') {
+        const message = WhatsApp.generateMenuMessage(index, tab);
+        WhatsApp.sendMessage(message);
+        Notification.show(`¡Pedido de ${MENU_DATA[tab][index].name} enviado! Revisa WhatsApp.`);
+    }
+
+    // ========================================
+    // INICIALIZACIÓN
+    // ========================================
+    document.addEventListener('DOMContentLoaded', () => {
+        // Configurar año actual en el footer
+        if (DOM.currentYear) {
+            DOM.currentYear.textContent = new Date().getFullYear();
+        }
+        
+        // Inicializar navegación
+        Navigation.initMobileMenu();
+        Navigation.initScroll();
+        Navigation.initTabs();
+        
+        // Inicializar renderizado
+        Render.ingredients();
+        Render.menuItems('premium');
+        Cart.update();
+        
+        // Inicializar eventos del carrito
+        if (DOM.clearCartBtn) {
+            DOM.clearCartBtn.addEventListener('click', () => Cart.clear());
+        }
+        
+        if (DOM.checkoutBtn) {
+            DOM.checkoutBtn.addEventListener('click', () => {
+                if (selectedIngredients.length === 0) {
+                    Notification.show('Selecciona al menos un ingrediente', 'error');
+                    return;
+                }
+                Modal.open();
+            });
+        }
+        
+        // Inicializar modal
+        if (DOM.modalClose) {
+            DOM.modalClose.addEventListener('click', () => Modal.close());
+        }
+        
+        if (DOM.orderModal) {
+            DOM.orderModal.addEventListener('click', (e) => {
+                if (e.target === DOM.orderModal) {
+                    Modal.close();
+                }
+            });
+            
+            // Cerrar modal con ESC
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && DOM.orderModal.style.display === 'flex') {
+                    Modal.close();
+                }
+            });
+        }
+        
+        // Inicializar formulario
+        if (DOM.orderForm) {
+            DOM.orderForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                Form.submit();
+            });
+        }
+        
+        // Inicializar tooltips
+        document.querySelectorAll('.tooltip').forEach(tooltip => {
+            tooltip.addEventListener('mouseenter', function() {
+                const tooltipText = this.querySelector('.tooltip-text');
+                if (tooltipText) {
+                    tooltipText.style.visibility = 'visible';
+                    tooltipText.style.opacity = '1';
+                }
+            });
+            
+            tooltip.addEventListener('mouseleave', function() {
+                const tooltipText = this.querySelector('.tooltip-text');
+                if (tooltipText) {
+                    tooltipText.style.visibility = 'hidden';
+                    tooltipText.style.opacity = '0';
+                }
+            });
+        });
+        
+        console.log('EL AREPERO - Sitio web optimizado cargado correctamente 🎉');
+    });
+
+    // ========================================
+    // OPTIMIZACIONES DE CARGA DIFERIDA
+    // ========================================
+    if ('IntersectionObserver' in window) {
+        const lazyImages = document.querySelectorAll('img[loading="lazy"]');
+        
+        const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src || img.src;
+                    imageObserver.unobserve(img);
+                }
+            });
+        });
+        
+        lazyImages.forEach(img => imageObserver.observe(img));
+    }
+    </script>
+</body>
+</html>
